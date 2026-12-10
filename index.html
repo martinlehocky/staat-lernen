@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Staatsaufgaben und Strukturprinzipien</title>
+<meta name="claude:search" content="Deutsche Lernseite zu den sieben Aufgaben eines modernen Staates und den fünf Strukturprinzipien unseres Staates. Man lernt am Staatshaus mit Säulen und Fundament, übt mit Karteikarten, macht ein Quiz, ordnet Begriffe auf Zeit zu und sieht seinen Lernfortschritt mit gezieltem Üben der Schwächen. Bunte Karten im Stil eines Arbeitsblatts, ähnlich einer Lernkarten- und Quiz-App.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Lexend:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday study tool for a class: friendly, clear, colourful like the worksheets
+   IDEA the worksheet's "Staatshaus": roof, five pillars, foundation, plus the colour-coded task boxes
+   PICTURE a drawn house whose pillars are the five principles; tap one to jump to it
+   COLOUR white ground (deep ink at night), terracotta roof as accent, the sheets' pastel boxes as fields
+   TYPE Lexend for everything, Caveat for handwritten notes as on the sheets
+   LAYOUT top nav with four modes; house full width under a modest title, cards in two columns; one column on phones */
+:root{--bg:#ffffff;--ink:#1d1b19;--mute:#5d5853;--line:#e6e0d8;--panel:#f7f3ee;--acc:#b9532f;--acc2:#d9774f;--on:#ffffff;--ok:#23824a;--okbg:#dcf3e3;--mid:#d39b12;--bad:#c2352b;--badbg:#fbe1de;--card:#1d1b19;color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#17161a;--ink:#f2eee9;--mute:#b5aea6;--line:#35333b;--panel:#222127;--acc:#e0805a;--acc2:#e99a76;--on:#1a1310;--ok:#5fd08a;--okbg:#1c3626;--mid:#f0c04a;--bad:#ff7a6e;--badbg:#3d1f1c;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#17161a;--ink:#f2eee9;--mute:#b5aea6;--line:#35333b;--panel:#222127;--acc:#e0805a;--acc2:#e99a76;--on:#1a1310;--ok:#5fd08a;--okbg:#1c3626;--mid:#f0c04a;--bad:#ff7a6e;--badbg:#3d1f1c;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{scroll-padding-top:84px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Lexend,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.08;letter-spacing:-.02em;text-wrap:balance;margin:0}
+h2{font-size:clamp(26px,3.6vw,36px);font-weight:700}
+h3{font-size:19px;font-weight:600}
+p{margin:0}
+button{font:inherit;color:inherit}
+.wrap{max-width:1100px;margin:0 auto;padding:0 max(16px,4vw)}
+.top{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:10px 20px;padding-block:12px}
+.brand{font-weight:700;font-size:18px;letter-spacing:-.01em;margin-right:auto;display:flex;align-items:center;gap:10px}
+.brand svg{width:30px;height:30px;flex:none}
+nav{display:flex;flex-wrap:wrap;gap:6px}
+nav a{display:inline-flex;align-items:center;min-height:42px;padding:0 15px;border-radius:999px;color:var(--ink);text-decoration:none;font-weight:500;font-size:15px;border:1px solid var(--line)}
+nav a:hover{border-color:var(--acc)}
+nav a[aria-current=page]{background:var(--acc);border-color:var(--acc);color:var(--on)}
+a:focus-visible,button:focus-visible,[role=button]:focus-visible{outline:3px solid var(--acc2);outline-offset:2px}
+.view{padding-block:clamp(24px,4vw,48px) 64px}
+.lead{color:var(--mute);margin-top:8px;max-width:62ch}
+.hand{font-family:Caveat,cursive;font-size:22px;line-height:1.1;font-weight:600}
+/* house */
+.house{max-width:960px;margin:26px auto 0}
+.roof{position:relative;height:clamp(92px,15vw,150px)}
+.roof svg{position:absolute;inset:0;width:100%;height:100%}
+.roof span{position:absolute;left:0;right:0;bottom:16%;text-align:center;color:#fff;font-weight:600;font-size:clamp(14px,2vw,19px)}
+.pillars{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(8px,2vw,22px);padding:0 5%}
+.pillar{position:relative;height:clamp(200px,27vw,270px);border:0;border-radius:4px 4px 0 0;cursor:pointer;color:var(--card);font-weight:600;font-size:clamp(14px,1.8vw,18px);display:flex;align-items:center;justify-content:center;padding:18px 4px;background-color:var(--c);background-image:linear-gradient(90deg,rgba(255,255,255,.5),rgba(255,255,255,0) 35%,rgba(0,0,0,0) 62%,rgba(0,0,0,.16));transition:transform .2s}
+.pillar::before,.pillar::after{content:"";position:absolute;left:-7%;right:-7%;height:12px;background:var(--c);filter:brightness(.88);border-radius:3px}
+.pillar::before{top:0}
+.pillar::after{bottom:0}
+.pillar:hover{transform:translateY(-4px)}
+.found{background:#f2b183;color:var(--card);border-radius:0 0 12px 12px;padding:16px clamp(14px,3vw,26px);box-shadow:inset 0 6px 0 rgba(0,0,0,.08)}
+.found b{font-size:18px}
+.step{height:12px;margin:0 2%;background:#d99a6d;border-radius:0 0 10px 10px}
+/* cards */
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:22px}
+.card{background:var(--c);color:var(--card);border-radius:14px;overflow:hidden;border:2px solid rgba(0,0,0,.75)}
+.card>header{padding:12px 18px;border-bottom:2px solid rgba(0,0,0,.75);display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.card>header h3{font-size:21px}
+.card>header small{font-size:13px;opacity:.75}
+.card .body{padding:14px 18px 18px;display:grid;gap:12px}
+.card h4{margin:0;font-size:14px;font-weight:600;opacity:.8}
+.card ul{margin:4px 0 0;padding-left:20px}
+.card li{margin:2px 0}
+.card li ul{margin-top:2px}
+.card .note{font-family:Caveat,cursive;font-size:23px;line-height:1.1;font-weight:600}
+.wide{grid-column:1/-1}
+.hi{animation:hi 1.4s ease}
+@keyframes hi{0%,40%{box-shadow:0 0 0 6px var(--acc2)}100%{box-shadow:0 0 0 0 transparent}}
+.sec{margin-top:56px}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+/* controls */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 20px;border-radius:12px;border:1px solid var(--line);background:var(--panel);font-weight:600;cursor:pointer;text-decoration:none;color:var(--ink)}
+.btn:hover{border-color:var(--acc)}
+.btn.main{background:var(--acc);border-color:var(--acc);color:var(--on)}
+.btn.main:hover{filter:brightness(1.07)}
+.btn:disabled{opacity:.5;cursor:default}
+.seg{display:inline-flex;flex-wrap:wrap;gap:4px;padding:4px;border-radius:14px;background:var(--panel);border:1px solid var(--line)}
+.seg button{min-height:40px;padding:0 14px;border:0;border-radius:10px;background:transparent;cursor:pointer;font-weight:500}
+.seg button[aria-pressed=true]{background:var(--acc);color:var(--on)}
+.opts{display:flex;flex-wrap:wrap;gap:12px 22px;align-items:end;margin-top:22px}
+.opts label{display:block;font-size:14px;color:var(--mute);margin-bottom:6px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:clamp(18px,3vw,30px)}
+.stage{max-width:760px;margin:24px auto 0}
+.bar{height:10px;border-radius:99px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--acc);border-radius:99px;transition:width .3s}
+.meta{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:14px;color:var(--mute);margin-bottom:8px}
+.meta b{color:var(--ink);white-space:nowrap}
+kbd{font:600 12px/1 Lexend,sans-serif;border:1px solid currentColor;border-radius:5px;padding:2px 5px;opacity:.6}
+@media(hover:none){kbd{display:none}}
+.keys{font-size:13px;color:var(--mute);margin-top:14px;text-align:center}
+@media(hover:none){.keys{display:none}}
+/* flashcards */
+.flash{perspective:1400px;margin-top:18px;height:360px;cursor:pointer;border-radius:20px}
+.inner{position:relative;width:100%;height:100%;transition:transform .55s cubic-bezier(.3,.7,.3,1);transform-style:preserve-3d}
+.flash.flip .inner{transform:rotateY(180deg)}
+.flash.instant .inner{transition:none}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:20px;border:2px solid rgba(0,0,0,.75);background:var(--c);color:var(--card);padding:22px clamp(18px,4vw,34px);display:flex;flex-direction:column}
+.face.back{transform:rotateY(180deg);overflow:auto}
+.face .tag{font-size:13px;font-weight:600;opacity:.75}
+.face.front .q{margin:auto 0;font-size:clamp(24px,4vw,34px);font-weight:700;line-height:1.12;letter-spacing:-.02em;text-wrap:balance}
+.face .hint{font-size:15px;opacity:.8}
+.face.back h3{margin:6px 0 8px}
+.face.back ul{margin:0;padding-left:22px;font-size:17px}
+.face.back li{margin:3px 0}
+.face .note{font-family:Caveat,cursive;font-size:24px;font-weight:600;margin-top:10px}
+.row{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:18px}
+.row .btn{flex:1 1 160px;max-width:260px}
+.btn.no{background:var(--badbg);border-color:var(--bad);color:var(--ink)}
+.btn.yes{background:var(--okbg);border-color:var(--ok);color:var(--ink)}
+.done{text-align:center;padding:30px 10px}
+.big{font-size:clamp(44px,8vw,68px);font-weight:700;letter-spacing:-.03em;line-height:1}
+/* quiz */
+.qtag{display:inline-block;font-size:13px;font-weight:600;padding:4px 10px;border-radius:99px;background:var(--c,var(--line));color:var(--card)}
+.qtext{font-size:clamp(21px,3vw,27px);font-weight:600;line-height:1.25;letter-spacing:-.01em;margin:14px 0 18px;text-wrap:pretty}
+.answers{display:grid;gap:10px}
+.ans{display:flex;align-items:center;gap:12px;text-align:left;min-height:54px;padding:12px 16px;border-radius:14px;border:2px solid var(--line);background:var(--bg);cursor:pointer;font-size:16px;font-weight:500}
+.ans:hover:not(:disabled){border-color:var(--acc)}
+.ans:disabled{cursor:default}
+.ans .k{flex:none;width:28px;height:28px;border-radius:8px;display:grid;place-items:center;background:var(--panel);font-size:13px;font-weight:700;border:1px solid var(--line)}
+.ans.ok{border-color:var(--ok);background:var(--okbg)}
+.ans.bad{border-color:var(--bad);background:var(--badbg)}
+.ans:disabled:not(.ok):not(.bad){opacity:.6}
+.fb{margin-top:16px;padding:14px 16px;border-radius:14px;border:1px solid var(--line);background:var(--bg)}
+.fb b{display:block;font-size:17px;margin-bottom:2px}
+.fb.ok b{color:var(--ok)}
+.fb.bad b{color:var(--bad)}
+.fb p{color:var(--mute);font-size:15px}
+.next{margin-top:16px;display:flex;justify-content:flex-end}
+.review{margin-top:22px;display:grid;gap:10px;text-align:left}
+.review div{padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--bg);font-size:15px}
+.review div span{display:block;color:var(--mute)}
+.review div strong{color:var(--ok)}
+.best{font-size:14px;color:var(--mute);margin-top:16px}
+/* sort game */
+.item{margin:16px 0 20px;min-height:120px;border-radius:18px;border:2px dashed var(--acc);display:grid;place-items:center;text-align:center;padding:18px;font-size:clamp(21px,3.4vw,28px);font-weight:600;line-height:1.2;background:var(--bg)}
+.item.shake{animation:shake .35s}
+@keyframes shake{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+.buckets{display:flex;flex-wrap:wrap;gap:10px}
+.bucket{flex:1 1 9.5em;min-height:64px;border-radius:14px;border:2px solid rgba(0,0,0,.7);background:var(--c);color:var(--card);font-weight:600;font-size:15px;line-height:1.2;cursor:pointer;padding:10px;display:flex;align-items:center;justify-content:center;gap:8px;text-align:center}
+.bucket kbd{opacity:.55}
+.bucket.ok{box-shadow:0 0 0 4px var(--ok)}
+.bucket.bad{box-shadow:0 0 0 4px var(--bad)}
+.zfb{min-height:26px;margin-top:12px;text-align:center;font-weight:600}
+.zfb.ok{color:var(--ok)}
+.zfb.bad{color:var(--bad)}
+.pct{margin-left:auto;font-size:13px;font-weight:600;padding:3px 10px;border-radius:99px;background:rgba(255,255,255,.6);color:var(--card);white-space:nowrap}
+.wide-stage{max-width:900px}
+.ptop{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(18px,3vw,34px);align-items:center}
+.ring{width:150px;height:150px;border-radius:50%;background:conic-gradient(var(--acc) calc(var(--p)*1%),var(--line) 0);display:grid;place-items:center}
+.ring>div{width:118px;height:118px;border-radius:50%;background:var(--panel);display:grid;place-content:center;text-align:center}
+.ring b{font-size:32px;letter-spacing:-.02em;line-height:1}
+.ring span{font-size:13px;color:var(--mute)}
+.ptip{font-weight:600;font-size:17px;margin-bottom:12px}
+.sbar{display:flex;height:14px;border-radius:99px;overflow:hidden;background:var(--line)}
+.s-ok{background:var(--ok)}
+.s-mid{background:var(--mid)}
+.s-bad{background:var(--bad)}
+.s-neu{background:var(--line)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;color:var(--mute);margin-top:10px}
+.legend i{display:inline-block;border:1px solid var(--mute);width:11px;height:11px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.pgroup{margin-top:30px}
+.pgroup>h3{margin-bottom:6px}
+.prow{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1.6fr) auto;gap:10px 16px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}
+.nm{display:flex;gap:10px;align-items:center;font-weight:600}
+.nm small{display:block;font-weight:400;font-size:13px;color:var(--mute)}
+.sw{width:16px;height:16px;border-radius:5px;background:var(--c);border:1px solid rgba(0,0,0,.45);flex:none}
+.meter{height:12px;border-radius:99px;background:var(--line);overflow:hidden}
+.meter i{display:block;height:100%;border-radius:99px}
+.pv{display:flex;align-items:center;gap:12px;justify-content:flex-end}
+.pv b{white-space:nowrap;min-width:3.2em;text-align:right}
+.btn.sm{min-height:40px;padding:0 14px;font-size:14px}
+@media(max-width:600px){.ptop{grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center}.ptop .legend,.ptop .row{justify-content:center!important}.prow{grid-template-columns:minmax(0,1fr) auto}.meter{grid-column:1/-1;grid-row:2}}
+footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px;padding:22px 0 30px}
+@media(max-width:720px){.grid2{grid-template-columns:minmax(0,1fr)}.wide{grid-column:auto}.brand{width:100%}}
+@media(max-width:600px){.top{position:static}html{scroll-padding-top:12px}nav a{padding:0 12px}}
+@media(max-width:640px){.pillar span{writing-mode:vertical-rl;transform:rotate(180deg)}.flash{height:400px}}
+@media(prefers-reduced-motion:reduce){.inner,.pillar,.bar i{transition:none}.hi,.item.shake{animation:none}.hi{outline:4px solid var(--acc2)}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <div class="brand"><svg viewBox="0 0 30 30" aria-hidden="true"><polygon points="2,12 15,3 28,12" fill="#c4633f"/><rect x="5" y="13" width="3.5" height="11" fill="#bfe0ab"/><rect x="10.5" y="13" width="3.5" height="11" fill="#ffd970"/><rect x="16" y="13" width="3.5" height="11" fill="#b7c9ec"/><rect x="21.5" y="13" width="3.5" height="11" fill="#f6a5a1"/><rect x="3" y="24" width="24" height="4" rx="1" fill="#f2b183"/></svg>Staat lernen</div>
+    <nav aria-label="Bereiche">
+      <a href="#lernen" data-nav="lernen">Lernen</a>
+      <a href="#karten" data-nav="karten">Karteikarten</a>
+      <a href="#quiz" data-nav="quiz">Quiz</a>
+      <a href="#zuordnen" data-nav="zuordnen">Zuordnen</a>
+      <a href="#fortschritt" data-nav="fortschritt">Fortschritt</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<section class="view wrap" id="v-lernen">
+  <h2>Die Strukturprinzipien unseres Staates</h2>
+  <p class="lead">Das Staatshaus: Fünf Säulen tragen das Dach, das Fundament ist das Grundgesetz. Tippe auf eine Säule, um direkt zu ihrer Erklärung zu springen.</p>
+  <div class="house">
+    <div class="roof">
+      <svg viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="rg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d9774f"/><stop offset="1" stop-color="#b4532f"/></linearGradient></defs><polygon points="0,40 50,1 100,40" fill="url(#rg)"/><polygon points="50,1 100,40 50,40" fill="#000" opacity=".1"/><rect x="0" y="37.5" width="100" height="2.5" fill="#8f3f22"/></svg>
+      <span>Strukturprinzipien</span>
+    </div>
+    <div class="pillars" id="pillars"></div>
+    <div class="found"><b>Fundament:</b> Grundgesetz (= Verfassung), in Artikel 20 &amp; 28 festgelegt, Schutz durch die Ewigkeitsklausel</div>
+    <div class="step"></div>
+  </div>
+  <div class="grid2" id="pcards"></div>
+
+  <div class="sec">
+    <h2>Die Aufgaben eines modernen Staates</h2>
+    <p class="lead" id="alead"></p>
+    <div class="grid2" id="acards"></div>
+  </div>
+  <div class="cta">
+    <a class="btn main" href="#karten">Mit Karteikarten üben</a>
+    <a class="btn" href="#quiz">Quiz starten</a>
+    <a class="btn" href="#zuordnen">Zuordnen spielen</a>
+    <a class="btn" href="#fortschritt">Fortschritt ansehen</a>
+  </div>
+</section>
+
+<section class="view wrap" id="v-karten" hidden>
+  <h2>Karteikarten</h2>
+  <p class="lead">Lies die Frage, überlege dir die Antwort und dreh die Karte um. Was du noch nicht weißt, kommt später noch einmal.</p>
+  <div class="opts">
+    <div><label>Stapel</label><div class="seg" id="fdeck"><button data-v="all" aria-pressed="true">Alles</button><button data-v="a" aria-pressed="false">Staatsaufgaben</button><button data-v="p" aria-pressed="false">Strukturprinzipien</button><button data-v="weak" aria-pressed="false">Meine Schwächen</button></div></div>
+    <button class="btn" id="fshuffle">Neu mischen</button>
+  </div>
+  <div class="stage" id="fstage"></div>
+</section>
+
+<section class="view wrap" id="v-quiz" hidden>
+  <h2>Quiz</h2>
+  <p class="lead">Jedes Quiz wird neu gemischt. Nach jeder Antwort siehst du sofort, ob sie stimmt, und warum.</p>
+  <div class="stage" id="qstage"></div>
+</section>
+
+<section class="view wrap" id="v-zuordnen" hidden>
+  <h2>Zuordnen</h2>
+  <p class="lead">Ordne jeden Begriff so schnell wie möglich der richtigen Kategorie zu. Jeder Fehler kostet 5 Sekunden.</p>
+  <div class="stage" id="zstage"></div>
+</section>
+<section class="view wrap" id="v-fortschritt" hidden>
+  <h2>Dein Fortschritt</h2>
+  <p class="lead">Hier siehst du, was schon sitzt und was du noch üben solltest. Jede Antwort im Quiz, beim Zuordnen und bei den Karteikarten zählt.</p>
+  <div class="stage wide-stage" id="pstage"></div>
+</section>
+</main>
+
+<footer><div class="wrap">Inhalte nach den Arbeitsblättern „Die Aufgaben eines modernen Staates“ und „Die Staatsprinzipien (Strukturprinzipien) unseres Staates“, PGS B-Kurs.</div></footer>
+
+<script>
+{
+/* ---------- Inhalte (von den Arbeitsblättern) ---------- */
+const AUFG=[
+ {id:'aussen',name:'Äußere Sicherheit',c:'#fff0bf',items:['Armeen (Bundeswehr)','Verteidigungsbündnisse','Ausreichende Bewaffnung','Verteidigung der Staatsgrenzen'],guess:['Armeen (Bundeswehr)','Verteidigungsbündnisse','Ausreichende Bewaffnung','Verteidigung der Staatsgrenzen']},
+ {id:'innen',name:'Innere Sicherheit & Ordnung',c:'#ffe08a',items:['Polizei','Gerichte','Gewaltmonopol des Staates','Selbstwehr'],guess:[['Polizei',['recht']],['Gewaltmonopol des Staates',['recht']],['Selbstwehr',['recht']]],extra:['Gerichte']},
+ {id:'recht',name:'Rechtsordnung',c:'#f8c9a8',items:['Gesetze & Gerichte','Einhaltung der Grundrechte','Bestrafung von Straftaten'],guess:[['Einhaltung der Grundrechte',['innen']],['Bestrafung von Straftaten',['innen']]],extra:['Gesetze & Gerichte']},
+ {id:'dasein',name:'Daseinsvorsorge',c:'#f2a97c',items:['Freizeitangebote / kulturelle Angebote','Schulen','Krankenhäuser','Bereitstellung von Infrastruktur'],note:'⇒ Die Kosten trägt der Staat.',guess:['Freizeitangebote / kulturelle Angebote','Schulen',['Krankenhäuser',['sozial']],['Bereitstellung von Infrastruktur',['wirt','umwelt']]]},
+ {id:'sozial',name:'Soziale Sicherung',c:'#b7c9ec',items:['Menschenwürdiges Leben soll ermöglicht werden','Arbeitslosengeld','Kindergeld','Sozialversicherungen'],guess:[['Menschenwürdiges Leben soll ermöglicht werden',['recht']],'Arbeitslosengeld','Kindergeld','Sozialversicherungen']},
+ {id:'wirt',name:'Wirtschaftliche Förderung',c:'#9db9ea',items:['Unterstützung von Unternehmen','Förderung neuer Arbeitsplätze','Investitionen','Subventionen','Tankpreisbremse','Steuersenkungen','Mietpreisbremse'],guess:['Unterstützung von Unternehmen',['Förderung neuer Arbeitsplätze',['sozial']],['Investitionen',['dasein','umwelt']],['Subventionen',['umwelt']],['Tankpreisbremse',['sozial']],['Steuersenkungen',['sozial']],['Mietpreisbremse',['sozial']]]},
+ {id:'umwelt',name:'Umweltschutz',c:'#bfe0ab',items:['Tierschutz','Förderung erneuerbarer Energie → Lebensgrundlage nachfolgender Generationen','Öffentliche Verkehrsmittel','Klimaschutz','Schutz von Wäldern & Gewässern'],note:'Kollidiert mit fast allem!',guess:['Tierschutz',['Förderung erneuerbarer Energie',['wirt']],['Öffentliche Verkehrsmittel',['dasein']],'Klimaschutz','Schutz von Wäldern & Gewässern']}
+];
+const PRIN=[
+ {id:'rechtsstaat',name:'Rechtsstaat',c:'#bfe0ab',
+  heisst:['Verfassung & Gesetze = oberste Norm','Art. 1 GG',{t:'Grundsätze: Sicherung der wichtigsten Grundrechte',sub:['Freiheitssicherung','Rechtssicherheit','Rechtsgleichheit','Gewaltenteilung']}],
+  bsp:['Sicherung der Grundrechte','Rechtliche Folgen sind kalkulierbar','Gleichheit vor dem Gesetz (Mann = Frau)','Aufteilung der Macht in verschiedene Staatsorgane'],
+  guess:['Verfassung & Gesetze = oberste Norm',['Art. 1 GG',['sozialstaat']],['Freiheitssicherung',['demokratie']],'Rechtssicherheit',['Rechtsgleichheit',['sozialstaat']],['Sicherung der Grundrechte',['demokratie']],'Rechtliche Folgen sind kalkulierbar',['Gleichheit vor dem Gesetz (Mann = Frau)',['sozialstaat']]]},
+ {id:'demokratie',name:'Demokratie',c:'#ffe08a',
+  heisst:['Die Staatsgewalt geht vom Volk aus','Die letzte Entscheidung trifft die Mehrheit, die wird durch die Regierung verkörpert','Menschenrechte müssen geachtet werden','Gewaltenteilung'],
+  bsp:['Landtagswahlen in der BRD','Meinungsfreiheit'],
+  guess:[['Die Staatsgewalt geht vom Volk aus',['republik']],['Die letzte Entscheidung trifft die Mehrheit',['republik']],['Landtagswahlen in der BRD',['bundesstaat','republik']],['Meinungsfreiheit',['rechtsstaat']]]},
+ {id:'sozialstaat',name:'Sozialstaat',c:'#cfdcf5',
+  heisst:['Der Staat sorgt für soziale Gerechtigkeit','Er unterstützt Menschen, die Hilfe brauchen','Jeder Mensch soll ein menschenwürdiges Leben führen können','Er garantiert ein Existenzminimum'],
+  bsp:['Bürgergeld / Sozialhilfe','Kindergeld','Arbeitslosengeld','Rentenversicherung','Krankenversicherung'],
+  guess:['Der Staat sorgt für soziale Gerechtigkeit','Unterstützt Menschen, die Hilfe brauchen',['Jeder Mensch soll ein menschenwürdiges Leben führen können',['rechtsstaat']],'Garantiert ein Existenzminimum','Bürgergeld / Sozialhilfe','Kindergeld','Arbeitslosengeld','Rentenversicherung','Krankenversicherung']},
+ {id:'bundesstaat',name:'Bundesstaat',c:'#f6a5a1',
+  heisst:['Aufteilung in 16 Bundesländer (Föderalismus)','Gewaltenteilung','Aufgabenteilung'],
+  bsp:['Bildungssysteme'],
+  guess:['Aufteilung in 16 Bundesländer','Föderalismus','Aufgabenteilung','Bildungssysteme']},
+ {id:'republik',name:'Republik',c:'#e7a3d6',
+  heisst:['Keine Monarchie (keine Erbfolge)','Der Nachfolger wird gewählt'],
+  bsp:['Frankreich','DDR','Iran'],
+  guess:['Keine Monarchie','Keine Erbfolge',['Der Nachfolger wird gewählt',['demokratie']],'Frankreich','DDR','Iran']}
+];
+[...AUFG,...PRIN].forEach(c=>{c.g=c.guess.map(x=>Array.isArray(x)?{t:x[0],not:x[1]}:{t:x,not:[]})});
+const FUND=['Grundgesetz (= Verfassung)','In Artikel 20 & 28 festgelegt','Schutz durch die Ewigkeitsklausel'];
+const FACTS=[
+ {set:'p',q:'Was ist das Fundament der Strukturprinzipien?',a:'Das Grundgesetz (= Verfassung)',w:['Das Strafgesetzbuch','Der Koalitionsvertrag','Die Landesverfassungen'],ex:'Das Fundament des Staatshauses ist das Grundgesetz, also unsere Verfassung.'},
+ {set:'p',q:'In welchen Artikeln des Grundgesetzes sind die Strukturprinzipien festgelegt?',a:'Art. 20 & 28',w:['Art. 1 & 2','Art. 5 & 12','Art. 14 & 16'],ex:'Die Strukturprinzipien sind in Artikel 20 und 28 GG festgelegt.'},
+ {set:'p',q:'Wodurch sind die Strukturprinzipien geschützt?',a:'Durch die Ewigkeitsklausel',w:['Durch das Gewaltmonopol','Durch eine Volksabstimmung','Durch die Bundeswehr'],ex:'Die Ewigkeitsklausel schützt die Strukturprinzipien, sie dürfen nicht abgeschafft werden.'},
+ {set:'p',q:'Wie viele Säulen (Strukturprinzipien) hat das Staatshaus?',a:'5',w:['3','4','7'],ex:'Rechtsstaat, Demokratie, Sozialstaat, Bundesstaat und Republik.'},
+ {set:'p',q:'In wie viele Bundesländer ist Deutschland aufgeteilt?',a:'16',w:['12','14','18'],ex:'Bundesstaat heißt: Aufteilung in 16 Bundesländer (Föderalismus).',keys:['Aufteilung in 16 Bundesländer']},
+ {set:'p',q:'Wie nennt man die Aufteilung des Staates in Bundesländer?',a:'Föderalismus',w:['Zentralismus','Monarchie','Sozialismus'],ex:'Die Aufteilung in 16 Bundesländer heißt Föderalismus (Strukturprinzip Bundesstaat).',keys:['Föderalismus']},
+ {set:'p',q:'Von wem geht in einer Demokratie die Staatsgewalt aus?',a:'Vom Volk',w:['Von der Regierung','Vom Bundespräsidenten','Von den Gerichten'],ex:'Demokratie heißt: Die Staatsgewalt geht vom Volk aus.',keys:['Die Staatsgewalt geht vom Volk aus']},
+ {set:'p',q:'Wer trifft in der Demokratie die letzte Entscheidung?',a:'Die Mehrheit, verkörpert durch die Regierung',w:['Der Bundespräsident allein','Die Gerichte','Die Bundesländer'],ex:'Die letzte Entscheidung trifft die Mehrheit, die wird durch die Regierung verkörpert.',keys:['Die letzte Entscheidung trifft die Mehrheit']},
+ {set:'p',q:'Was bedeutet Republik?',a:'Keine Monarchie, der Nachfolger wird gewählt',w:['Der Nachfolger wird vererbt (Erbfolge)','Aufteilung in 16 Bundesländer','Der Staat garantiert ein Existenzminimum'],ex:'Republik heißt: keine Monarchie (keine Erbfolge), der Nachfolger wird gewählt.',keys:['Keine Monarchie','Keine Erbfolge','Der Nachfolger wird gewählt']},
+ {set:'p',q:'Welches Land steht auf dem Arbeitsblatt als Beispiel für eine Republik?',a:['Frankreich','Iran'],w:['Großbritannien','Spanien','Schweden'],ex:'Beispiele für Republiken: Frankreich, DDR, Iran. Großbritannien, Spanien und Schweden sind Monarchien.',keys:['Frankreich','DDR','Iran']},
+ {set:'p',q:'Was garantiert der Sozialstaat?',a:'Ein Existenzminimum',w:['Einen Arbeitsplatz für jeden','Eine Erbfolge','Niedrige Steuern'],ex:'Der Sozialstaat garantiert ein Existenzminimum.',keys:['Garantiert ein Existenzminimum']},
+ {set:'p',q:'Was ist im Rechtsstaat die oberste Norm?',a:'Verfassung & Gesetze',w:['Der Wille der Regierung','Die Meinung der Mehrheit','Die Tradition'],ex:'Rechtsstaat heißt: Verfassung & Gesetze = oberste Norm.',keys:['Verfassung & Gesetze = oberste Norm']},
+ {set:'p',q:'Welcher Artikel des Grundgesetzes wird beim Rechtsstaat genannt?',a:'Art. 1 GG',w:['Art. 5 GG','Art. 12 GG','Art. 16 GG'],ex:'Beim Rechtsstaat steht auf dem Arbeitsblatt: Art. 1 GG.',keys:['Art. 1 GG']},
+ {set:'p',q:'Welcher dieser Punkte ist KEIN Grundsatz des Rechtsstaats?',a:'Erbfolge',w:['Freiheitssicherung','Rechtssicherheit','Rechtsgleichheit'],ex:'Grundsätze des Rechtsstaats: Freiheitssicherung, Rechtssicherheit, Rechtsgleichheit, Gewaltenteilung.'},
+ {set:'p',q:'Was steht bei Rechtsstaat, Demokratie UND Bundesstaat?',a:'Gewaltenteilung',w:['Föderalismus','Erbfolge','Existenzminimum'],ex:'Gewaltenteilung taucht bei Rechtsstaat, Demokratie und Bundesstaat auf.'},
+ {set:'a',q:'Wie viele Aufgaben eines modernen Staates stehen auf dem Arbeitsblatt?',a:'7',w:['5','6','8'],ex:'Äußere Sicherheit, Innere Sicherheit & Ordnung, Rechtsordnung, Daseinsvorsorge, Soziale Sicherung, Wirtschaftliche Förderung, Umweltschutz.'},
+ {set:'a',q:'Wer trägt bei der Daseinsvorsorge die Kosten?',a:'Der Staat',w:['Die Bürger allein','Private Unternehmen','Die Krankenkassen'],ex:'Daseinsvorsorge (Schulen, Krankenhäuser, Infrastruktur …): Die Kosten trägt der Staat.'},
+ {set:'a',q:'Welche Staatsaufgabe „kollidiert mit fast allem“?',a:'Umweltschutz',w:['Daseinsvorsorge','Wirtschaftliche Förderung','Äußere Sicherheit'],ex:'Umweltschutz kollidiert mit fast allen anderen Aufgaben.'},
+ {set:'a',q:'Warum fördert der Staat erneuerbare Energie?',a:'Als Lebensgrundlage für nachfolgende Generationen',w:['Um die Bundeswehr zu stärken','Damit die Tankpreise steigen','Um Gerichte zu entlasten'],ex:'Förderung erneuerbarer Energie → Lebensgrundlage nachfolgender Generationen (Umweltschutz).',keys:['Förderung erneuerbarer Energie']},
+ {set:'a',q:'Wer hat das Gewaltmonopol?',a:'Der Staat',w:['Jeder Bürger','Private Sicherheitsfirmen','Die Unternehmen'],ex:'Das Gewaltmonopol des Staates gehört zur Inneren Sicherheit & Ordnung.',keys:['Gewaltmonopol des Staates']},
+ {set:'a',q:'Was soll durch die soziale Sicherung ermöglicht werden?',a:'Ein menschenwürdiges Leben',w:['Möglichst niedrige Steuern','Die Verteidigung der Grenzen','Mehr Subventionen'],ex:'Soziale Sicherung: Ein menschenwürdiges Leben soll ermöglicht werden.',keys:['Menschenwürdiges Leben soll ermöglicht werden']}
+];
+
+/* ---------- Hilfen ---------- */
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+const shuffle=a=>{const b=a.slice();for(let i=b.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]]}return b};
+const pick=(a,n)=>shuffle(a).slice(0,n);
+const flat=h=>h.flatMap(x=>typeof x==='string'?[x]:[x.t,...x.sub]);
+const store={get(k,d){try{const v=localStorage.getItem('staat-lernen:'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('staat-lernen:'+k,JSON.stringify(v))}catch(e){}}};
+const reduced=()=>window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const list=arr=>'<ul>'+arr.map(x=>typeof x==='string'?`<li>${esc(x)}</li>`:`<li>${esc(x.t)}<ul>${x.sub.map(s=>`<li>${esc(s)}</li>`).join('')}</ul></li>`).join('')+'</ul>';
+const setOf=c=>AUFG.includes(c)?'a':'p';
+const catsOf=s=>s==='a'?AUFG:PRIN;
+const fmt=ms=>(ms/1000).toFixed(1).replace('.',',')+' s';
+
+/* ---------- Lernstand: jeder Begriff hat eine Stufe 0–3 ---------- */
+const FACT_CAT=['fund','fund','fund','ueber','bundesstaat','bundesstaat','demokratie','demokratie','republik','republik','sozialstaat','rechtsstaat','rechtsstaat','rechtsstaat','ueber','ueber','dasein','umwelt','umwelt','innen','sozial'];
+FACTS.forEach((f,i)=>{f.cat=FACT_CAT[i]});
+const EXTRA=[{id:'fund',name:'Fundament (Grundgesetz)',c:'#f2b183'},{id:'ueber',name:'Überblick',c:'#ddd5ca'}];
+const CAT=Object.fromEntries([...AUFG,...PRIN,...EXTRA].map(c=>[c.id,c]));
+const ITEMS=[];
+AUFG.concat(PRIN).forEach(c=>c.g.forEach(it=>ITEMS.push({key:c.id+':'+it.t,cat:c.id,set:setOf(c),label:it.t,mk:()=>Math.random()<.25?tfQ(setOf(c),c,it):mcQ(setOf(c),c,it)})));
+FACTS.forEach(f=>ITEMS.push({key:'f:'+f.q,cat:f.cat,set:f.set,label:f.q,mk:()=>factQ(f)}));
+AUFG.concat(PRIN).forEach(c=>ITEMS.push({key:'k:'+c.id,cat:'ueber',set:'x',label:`„${c.name}“: Staatsaufgabe oder Strukturprinzip?`,mk:()=>kindQ(c)}));
+const IT=Object.fromEntries(ITEMS.map(x=>[x.key,x]));
+let P=store.get('prog',{});
+if(!P||typeof P!=='object')P={};
+const rec=k=>P[k]||{b:0,n:0,w:0};
+function mark(k,ok){if(!k||!IT[k])return;const r={...rec(k)};r.n++;if(ok)r.b=Math.min(3,r.b+1);else{r.b=0;r.w++}r.t=Date.now();P[k]=r;store.set('prog',P)}
+function soft(keys,ok){keys.forEach(k=>{const r={...rec(k)};r.n++;r.b=ok?Math.max(r.b,1):Math.max(0,r.b-1);r.t=Date.now();P[k]=r});store.set('prog',P)}
+const status=k=>{const r=rec(k);return r.n===0?'neu':r.b===0?'schwach':r.b===3?'sicher':'lernt'};
+const itemsOf=id=>ITEMS.filter(x=>x.cat===id);
+const mastery=arr=>arr.length?Math.round(arr.reduce((s,x)=>s+rec(x.key).b,0)/(arr.length*3)*100):0;
+const catM=id=>mastery(itemsOf(id));
+const prio=x=>{const r=rec(x.key);return(r.n>0&&r.b===0?0:r.n===0?1:r.b+1)+Math.random()*.5};
+const byPrio=arr=>arr.map(x=>[prio(x),x]).sort((a,b)=>a[0]-b[0]).map(p=>p[1]);
+const counts=arr=>{const c={sicher:0,lernt:0,schwach:0,neu:0};arr.forEach(x=>c[status(x.key)]++);return c};
+const mcol=m=>m>=67?'var(--ok)':m>=34?'var(--mid)':'var(--bad)';
+
+/* ---------- Lernen ---------- */
+const badge=id=>`<span class="pct" data-m="${id}"></span>`;
+$('#pillars').innerHTML=PRIN.map(p=>`<button class="pillar" style="--c:${p.c}" data-p="${p.id}" aria-label="${esc(p.name)}: zur Erklärung springen"><span>${esc(p.name)}</span></button>`).join('');
+$('#pcards').innerHTML=PRIN.map((p,i)=>`<article class="card${i===PRIN.length-1?' wide':''}" id="p-${p.id}" style="--c:${p.c}"><header><h3>${esc(p.name)}</h3><small>Strukturprinzip</small>${badge(p.id)}</header><div class="body"><div><h4>… das heißt:</h4>${list(p.heisst)}</div><div><h4>Beispiele:</h4>${list(p.bsp)}</div></div></article>`).join('');
+$('#alead').textContent=`Ein moderner Staat hat ${AUFG.length} Aufgaben. Zu jeder Aufgabe stehen hier die Beispiele vom Arbeitsblatt.`;
+$('#acards').innerHTML=AUFG.map((a,i)=>`<article class="card${i===AUFG.length-1?' wide':''}" style="--c:${a.c}"><header><h3>${esc(a.name)}</h3><small>Staatsaufgabe</small>${badge(a.id)}</header><div class="body"><div><h4>Beispiele:</h4>${list(a.items)}</div>${a.note?`<p class="note">${esc(a.note)}</p>`:''}</div></article>`).join('');
+$('#pillars').addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(!b)return;const el=$('#p-'+b.dataset.p);el.scrollIntoView({behavior:reduced()?'auto':'smooth',block:'start'});el.classList.remove('hi');void el.offsetWidth;el.classList.add('hi')});
+function badges(){document.querySelectorAll('[data-m]').forEach(el=>{const its=itemsOf(el.dataset.m);const seen=its.some(x=>rec(x.key).n>0);const m=catM(el.dataset.m);el.textContent=seen?`${m} % gelernt`:'noch nicht geübt';el.title='Lernstand dieser Kategorie'})}
+
+/* ---------- Karteikarten ---------- */
+function buildDeck(which){
+ const d=[],w=which==='weak'?'all':which;
+ if(w!=='p'){
+  d.push({cat:'ueber',tag:'Staatsaufgaben',c:'#fff0bf',q:'Nenne die 7 Aufgaben eines modernen Staates.',title:'Die 7 Staatsaufgaben',items:AUFG.map(a=>a.name)});
+  AUFG.forEach(a=>d.push({cat:a.id,tag:'Staatsaufgabe',c:a.c,q:a.name,hint:'Nenne Beispiele.',title:a.name,items:a.items,note:a.note}));
+ }
+ if(w!=='a'){
+  d.push({cat:'ueber',tag:'Strukturprinzipien',c:'#f2b183',q:'Nenne die 5 Strukturprinzipien unseres Staates.',title:'Die 5 Säulen',items:PRIN.map(p=>p.name)});
+  d.push({cat:'fund',tag:'Strukturprinzipien',c:'#f2b183',q:'Was ist das Fundament der Strukturprinzipien?',hint:'Wo festgelegt? Wodurch geschützt?',title:'Fundament',items:FUND});
+  PRIN.forEach(p=>{
+   d.push({cat:p.id,tag:'Strukturprinzip',c:p.c,q:p.name,hint:'Was heißt das?',title:p.name+' … das heißt:',items:p.heisst});
+   d.push({cat:p.id,tag:'Strukturprinzip',c:p.c,q:p.name,hint:'Nenne Beispiele.',title:p.name+': Beispiele',items:p.bsp});
+  });
+ }
+ return d;
+}
+const F={deck:'all',queue:[],total:0,known:0,flipped:false};
+function fStart(){
+ let d=buildDeck(F.deck);
+ if(F.deck==='weak'){d=shuffle(d).map(k=>[catM(k.cat),k]).filter(p=>p[0]<100).sort((a,b)=>a[0]-b[0]).map(p=>p[1])}else d=shuffle(d);
+ F.queue=d;F.total=d.length;F.known=0;F.flipped=false;fRender(true);
+}
+function fSeg(){[...$('#fdeck').children].forEach(x=>x.setAttribute('aria-pressed',x.dataset.v===F.deck))}
+function fRender(fresh){
+ const st=$('#fstage');
+ if(!F.queue.length){
+  st.innerHTML=F.total?`<div class="panel done"><div class="big">Geschafft!</div><p class="lead" style="margin:12px auto 0">Du kennst alle ${F.total} Karten dieses Stapels.</p><div class="row"><button class="btn main" id="fagain">Nochmal von vorn</button><a class="btn" href="#fortschritt">Fortschritt ansehen</a></div></div>`
+   :`<div class="panel done"><div class="big">Alles sicher!</div><p class="lead" style="margin:12px auto 0">In keiner Kategorie gibt es gerade Schwächen. Übe zur Sicherheit noch einmal alles.</p><div class="row"><button class="btn main" id="fagain">Alle Karten üben</button></div></div>`;
+  $('#fagain').onclick=()=>{if(!F.total){F.deck='all';fSeg()}fStart()};return;
+ }
+ const k=F.queue[0];
+ if(fresh||!$('#flash')){
+  st.innerHTML=`<div class="meta"><span>Gewusst: <b id="fknown"></b></span><span>Noch im Stapel: <b id="fleft"></b></span></div><div class="bar"><i id="fbar"></i></div><div class="flash" id="flash" role="button" tabindex="0" aria-label="Karte umdrehen"><div class="inner"><div class="face front" id="ffront"></div><div class="face back" id="fback"></div></div></div><div class="row" id="frow"></div><p class="keys"><kbd>Leertaste</kbd> umdrehen · <kbd>1</kbd> nochmal · <kbd>2</kbd> gewusst</p>`;
+  const fl=$('#flash');
+  fl.addEventListener('click',e=>{if(e.target.closest('.back')&&F.flipped)return;fFlip()});
+  fl.addEventListener('keydown',e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();fFlip()}});
+ }
+ const fl=$('#flash');
+ fl.classList.add('instant');fl.classList.remove('flip');void fl.offsetWidth;
+ $('#ffront').style.setProperty('--c',k.c);$('#fback').style.setProperty('--c',k.c);
+ const m=catM(k.cat);
+ $('#ffront').innerHTML=`<span class="tag">${esc(k.tag)} · Lernstand ${m} %</span><p class="q">${esc(k.q)}</p>${k.hint?`<span class="hint">${esc(k.hint)}</span>`:'<span class="hint">Tippe zum Umdrehen</span>'}`;
+ $('#fback').innerHTML=`<span class="tag">${esc(k.tag)}</span><h3>${esc(k.title)}</h3>${list(k.items)}${k.note?`<p class="note">${esc(k.note)}</p>`:''}`;
+ $('#fback').scrollTop=0;
+ void fl.offsetWidth;fl.classList.remove('instant');
+ F.flipped=false;
+ $('#fknown').textContent=`${F.known} von ${F.total}`;
+ $('#fleft').textContent=F.queue.length;
+ $('#fbar').style.width=(F.known/F.total*100)+'%';
+ fButtons();
+}
+function fButtons(){
+ const r=$('#frow');
+ if(!F.flipped){r.innerHTML='<button class="btn main" id="fturn">Umdrehen</button>';$('#fturn').onclick=fFlip}
+ else{r.innerHTML='<button class="btn no" id="fno">Nochmal <kbd>1</kbd></button><button class="btn yes" id="fyes">Gewusst <kbd>2</kbd></button>';$('#fno').onclick=()=>fAnswer(false);$('#fyes').onclick=()=>fAnswer(true);$('#fyes').focus({preventScroll:true})}
+}
+function fFlip(){if(!F.queue.length)return;F.flipped=!F.flipped;$('#flash').classList.toggle('flip',F.flipped);fButtons()}
+function fAnswer(ok){
+ if(!F.flipped||!F.queue.length)return;
+ const k=F.queue.shift();
+ soft(itemsOf(k.cat).map(x=>x.key),ok);
+ if(ok)F.known++;else F.queue.splice(Math.min(3,F.queue.length),0,k);
+ fRender(false);
+ if($('#flash'))$('#flash').focus({preventScroll:true});
+}
+$('#fdeck').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;F.deck=b.dataset.v;fSeg();fStart()});
+$('#fshuffle').onclick=fStart;
+
+/* ---------- Quiz ---------- */
+const TAG={a:'Staatsaufgaben',p:'Strukturprinzipien'};
+function explain(c){return setOf(c)==='a'?`${c.name}: ${c.items.join(', ')}.`:`${c.name} heißt: ${flat(c.heisst).join('; ')}. Beispiele: ${c.bsp.join(', ')}.`}
+function mcQ(s,c,it){const g=it.t;const o=pick(catsOf(s).filter(x=>x!==c&&!it.not.includes(x.id)),3).map(x=>x.name);return{set:s,q:s==='a'?`Zu welcher Staatsaufgabe gehört „${g}“?`:`Zu welchem Strukturprinzip gehört „${g}“?`,opts:shuffle([c.name,...o]),a:c.name,ex:explain(c),keys:[g],rk:c.id+':'+g}}
+function tfQ(s,c,it){const g=it.t;const t=Math.random()<.5;const shown=t?c:pick(catsOf(s).filter(x=>x!==c&&!it.not.includes(x.id)),1)[0];return{set:s,q:'Richtig oder falsch? '+(s==='a'?`„${g}“ gehört zur Staatsaufgabe „${shown.name}“.`:`„${g}“ gehört zum Strukturprinzip „${shown.name}“.`),opts:['Richtig','Falsch'],fixed:true,a:t?'Richtig':'Falsch',ex:`„${g}“ gehört zur Kategorie „${c.name}“. `+explain(c),keys:[g],rk:c.id+':'+g}}
+function oddQ(s,c){const mem=c.g.map(x=>x.t).concat(c.extra||[]);const others=catsOf(s).filter(x=>x!==c).flatMap(x=>x.g.filter(it=>!it.not.includes(c.id)).map(it=>({t:it.t,c:x})));const odd=pick(others,1)[0];return{set:s,q:`Was gehört NICHT zu „${c.name}“?`,opts:shuffle([...pick(mem,3),odd.t]),a:odd.t,ex:`„${odd.t}“ gehört zur Kategorie „${odd.c.name}“. `+explain(c),keys:['odd-'+c.id],rk:odd.c.id+':'+odd.t}}
+function kindQ(c){const isA=setOf(c)==='a';return{set:isA?'a':'p',q:`Ist „${c.name}“ eine Staatsaufgabe oder ein Strukturprinzip?`,opts:['Staatsaufgabe','Strukturprinzip'],fixed:true,a:isA?'Staatsaufgabe':'Strukturprinzip',ex:isA?`„${c.name}“ ist eine der ${AUFG.length} Aufgaben eines modernen Staates.`:`„${c.name}“ ist eine der ${PRIN.length} Säulen im Staatshaus.`,keys:['kind-'+c.id],rk:'k:'+c.id}}
+function factQ(f){const a=Array.isArray(f.a)?pick(f.a,1)[0]:f.a;return{set:f.set,q:f.q,opts:shuffle([a,...f.w]),a,ex:f.ex,keys:['fact-'+f.q,...(f.keys||[])],rk:'f:'+f.q}}
+function oddOk(c){return c.g&&c.g.length+(c.extra||[]).length>=3}
+function buildPool(topic){
+ if(topic.startsWith('cat:')){const id=topic.slice(4),c=CAT[id];const out=itemsOf(id).map(x=>x.mk());if(oddOk(c))out.push(oddQ(setOf(c),c));return out}
+ const out=ITEMS.filter(x=>topic==='all'||x.set===topic).map(x=>x.mk());
+ (topic==='all'?['a','p']:[topic]).forEach(s=>catsOf(s).forEach(c=>{if(oddOk(c))out.push(oddQ(s,c))}));
+ return out;
+}
+function choose(pool,n,ordered){const seen=new Set(),res=[];for(const q of ordered?pool:shuffle(pool)){if(q.keys.some(k=>seen.has(k)))continue;q.keys.forEach(k=>seen.add(k));res.push(q);if(res.length>=n)break}return res}
+const weakItems=()=>ITEMS.filter(x=>status(x.key)!=='sicher');
+const Q={topic:'all',len:10,list:[],i:0,score:0,wrong:[],done:false,retry:false,label:''};
+const TOPICS={all:'Alles',a:'Staatsaufgaben',p:'Strukturprinzipien',weak:'Meine Schwächen'};
+function qSetup(){
+ if(!TOPICS[Q.topic])Q.topic='all';
+ const best=store.get('best',{});
+ const bl=['all','a','p'].filter(k=>best[k]!=null).map(k=>`${TOPICS[k]}: ${best[k]} %`).join(', ');
+ const wk=weakItems().length;
+ $('#qstage').innerHTML=`<div class="panel"><h3>Neues Quiz</h3><div class="opts"><div><label>Thema</label><div class="seg" id="qtopic">${Object.keys(TOPICS).map(k=>`<button data-v="${k}" aria-pressed="${Q.topic===k}">${TOPICS[k]}</button>`).join('')}</div></div><div><label>Anzahl Fragen</label><div class="seg" id="qlen">${[10,20,0].map(n=>`<button data-v="${n}" aria-pressed="${Q.len===n}">${n||'Alle'}</button>`).join('')}</div></div></div><p class="best" id="qhint"></p><div class="row" style="justify-content:flex-start"><button class="btn main" id="qgo">Quiz starten</button></div>${bl?`<p class="best">Deine Bestwerte: ${esc(bl)}</p>`:''}</div>`;
+ const hint=()=>{$('#qhint').textContent=Q.topic==='weak'?(wk?`Fragt zuerst, was du falsch hattest, dann was du noch nie geübt hast. Noch nicht sicher: ${wk} von ${ITEMS.length} Begriffen.`:'Du kannst schon alles sicher! Das Quiz wiederholt dann gemischt.'):'Jede Antwort zählt für deinen Fortschritt.'};
+ hint();
+ const seg=(id,key,num)=>$(id).addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;Q[key]=num?Number(b.dataset.v):b.dataset.v;[...$(id).children].forEach(x=>x.setAttribute('aria-pressed',x===b));hint()});
+ seg('#qtopic','topic',false);seg('#qlen','len',true);
+ $('#qgo').onclick=()=>qStart();
+}
+function qStart(fromWrong){
+ if(fromWrong){Q.list=shuffle(Q.wrong).map(q=>({...q,opts:q.fixed?q.opts:shuffle(q.opts)}));Q.retry=true}
+ else if(Q.topic==='weak'){const w=weakItems();const n=Q.len||Math.max(w.length,10);Q.list=shuffle(choose(byPrio(ITEMS).map(x=>x.mk()),n,true));Q.retry=false;Q.label='Meine Schwächen'}
+ else{const pool=buildPool(Q.topic);Q.list=choose(pool,Q.topic.startsWith('cat:')?pool.length:(Q.len||pool.length));Q.retry=false;Q.label=Q.topic.startsWith('cat:')?CAT[Q.topic.slice(4)].name:''}
+ Q.i=0;Q.score=0;Q.wrong=[];Q.done=false;qShow();
+}
+function qShow(){
+ const q=Q.list[Q.i],n=Q.list.length;Q.done=false;
+ const col=q.set==='a'?'#ffe08a':'#f2b183';
+ $('#qstage').innerHTML=`<div class="meta"><span>${Q.label?esc(Q.label)+' · ':''}Frage <b>${Q.i+1} von ${n}</b></span><span>Punkte: <b id="qscore">${Q.score}</b></span></div><div class="bar"><i style="width:${Q.i/n*100}%"></i></div><div class="panel" style="margin-top:16px"><span class="qtag" style="--c:${col}">${TAG[q.set]}</span><p class="qtext">${esc(q.q)}</p><div class="answers" id="qans">${q.opts.map((o,i)=>`<button class="ans" data-i="${i}"><span class="k">${i+1}</span><span>${esc(o)}</span></button>`).join('')}</div><div id="qfb"></div></div><p class="keys">Tasten <kbd>1</kbd>–<kbd>${q.opts.length}</kbd> zum Antworten, <kbd>Enter</kbd> für weiter</p>`;
+ $('#qans').addEventListener('click',e=>{const b=e.target.closest('.ans');if(b)qAnswer(Number(b.dataset.i))});
+}
+function qAnswer(i){
+ if(Q.done)return;const q=Q.list[Q.i];if(i<0||i>=q.opts.length)return;Q.done=true;
+ const right=q.opts[i]===q.a;
+ mark(q.rk,right);
+ if(right)Q.score++;else Q.wrong.push(q);
+ const bs=[...document.querySelectorAll('#qans .ans')];
+ bs.forEach((b,j)=>{b.disabled=true;if(q.opts[j]===q.a)b.classList.add('ok');else if(j===i)b.classList.add('bad')});
+ const last=Q.i===Q.list.length-1;
+ $('#qfb').innerHTML=`<div class="fb ${right?'ok':'bad'}"><b>${right?'Richtig!':'Leider falsch.'}</b>${right?'':`<p style="color:var(--ink);margin-bottom:4px">Richtig ist: ${esc(q.a)}</p>`}<p>${esc(q.ex)}</p></div><div class="next"><button class="btn main" id="qnext">${last?'Ergebnis anzeigen':'Nächste Frage'}</button></div>`;
+ $('#qscore').textContent=Q.score;
+ $('#qnext').onclick=qNext;$('#qnext').focus({preventScroll:true});
+}
+function qNext(){if(!Q.done)return;if(Q.i<Q.list.length-1){Q.i++;qShow();window.scrollTo({top:0})}else qResult()}
+function qResult(){
+ const n=Q.list.length,pct=Math.round(Q.score/n*100);
+ if(!Q.retry&&n>=10&&TOPICS[Q.topic]&&Q.topic!=='weak'){const best=store.get('best',{});if(best[Q.topic]==null||pct>best[Q.topic]){best[Q.topic]=pct;store.set('best',best)}}
+ const msg=pct===100?'Perfekt! Alles richtig.':pct>=80?'Sehr gut, fast alles sitzt.':pct>=50?'Gut, aber da geht noch was.':'Weiter üben, das wird!';
+ $('#qstage').innerHTML=`<div class="panel done"><div class="big">${Q.score} / ${n}</div><p style="font-size:20px;font-weight:600;margin-top:10px">${pct} % · ${msg}</p><p class="best">Dein Gesamtfortschritt: ${mastery(ITEMS)} %</p>${Q.wrong.length?`<div class="review"><h3>Das solltest du wiederholen:</h3>${Q.wrong.map(q=>`<div>${esc(q.q)}<span>Richtig: <strong>${esc(q.a)}</strong></span></div>`).join('')}</div>`:''}<div class="row">${Q.wrong.length?'<button class="btn main" id="qwrong">Falsche wiederholen</button>':''}<button class="btn${Q.wrong.length?'':' main'}" id="qweak">Schwächen üben</button><button class="btn" id="qnew">Neues Quiz</button><a class="btn" href="#fortschritt">Fortschritt</a></div></div>`;
+ Q.done=false;Q.list=[];
+ if(Q.wrong.length)$('#qwrong').onclick=()=>qStart(true);
+ $('#qweak').onclick=()=>{Q.topic='weak';Q.len=10;qStart()};
+ $('#qnew').onclick=qSetup;
+}
+
+/* ---------- Zuordnen ---------- */
+const Z={set:'a',mode:'mix',items:[],i:0,err:0,wrong:[],t0:0,timer:null,lock:false,run:0};
+function zStop(){clearInterval(Z.timer);Z.timer=null;Z.run++;Z.lock=false}
+function zSetup(){
+ zStop();
+ const best=store.get('zbest',{});
+ const bl=['a','p'].filter(k=>best[k]!=null).map(k=>`${TAG[k]}: ${fmt(best[k])}`).join(', ');
+ $('#zstage').innerHTML=`<div class="panel"><h3>Neue Runde</h3><div class="opts"><div><label>Was willst du zuordnen?</label><div class="seg" id="zset"><button data-v="a" aria-pressed="${Z.set==='a'}">Staatsaufgaben</button><button data-v="p" aria-pressed="${Z.set==='p'}">Strukturprinzipien</button></div></div><div><label>Begriffe</label><div class="seg" id="zmode"><button data-v="mix" aria-pressed="${Z.mode==='mix'}">Gemischt</button><button data-v="weak" aria-pressed="${Z.mode==='weak'}">Schwächen zuerst</button></div></div></div><p class="lead">12 Begriffe, so schnell wie möglich. Die Uhr läuft ab dem ersten Begriff.</p><div class="row" style="justify-content:flex-start"><button class="btn main" id="zgo">Los geht’s</button></div>${bl?`<p class="best">Deine Bestzeiten (gemischt): ${esc(bl)}</p>`:''}</div>`;
+ const seg=(id,key)=>$(id).addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;Z[key]=b.dataset.v;[...$(id).children].forEach(x=>x.setAttribute('aria-pressed',x===b))});
+ seg('#zset','set');seg('#zmode','mode');
+ $('#zgo').onclick=zStart;
+}
+function zStart(){
+ zStop();
+ const cats=catsOf(Z.set);
+ if(Z.mode==='weak'){
+  Z.items=shuffle(byPrio(ITEMS.filter(x=>x.set===Z.set&&IT[x.key]&&x.key.indexOf(':')>0&&!x.key.startsWith('f:')&&!x.key.startsWith('k:'))).slice(0,12).map(x=>({t:x.label,c:CAT[x.cat]})));
+ }else{
+  const first=cats.map(c=>({t:pick(c.g,1)[0].t,c}));
+  const used=new Set(first.map(x=>x.t));
+  const rest=pick(cats.flatMap(c=>c.g.filter(it=>!used.has(it.t)).map(it=>({t:it.t,c}))),12-first.length);
+  Z.items=shuffle(first.concat(rest));
+ }
+ Z.i=0;Z.err=0;Z.wrong=[];Z.t0=performance.now();
+ $('#zstage').innerHTML=`<div class="meta"><span>Begriff <b id="zn"></b></span><span>Fehler: <b id="ze">0</b></span><span>Zeit: <b id="zt">0,0 s</b></span></div><div class="bar"><i id="zbar"></i></div><div class="item" id="zitem" aria-live="polite"></div><div class="buckets" id="zb">${cats.map((c,i)=>`<button class="bucket" style="--c:${c.c}" data-c="${c.id}">${esc(c.name)}<kbd>${i+1}</kbd></button>`).join('')}</div><div class="zfb" id="zfb" aria-live="polite"></div><p class="keys">Tasten <kbd>1</kbd>–<kbd>${cats.length}</kbd> wählen die Kategorie</p>`;
+ $('#zb').addEventListener('click',e=>{const b=e.target.closest('.bucket');if(b)zPick(b.dataset.c)});
+ const run=Z.run;
+ Z.timer=setInterval(()=>{if(run!==Z.run)return;const el=$('#zt');if(el)el.textContent=fmt(performance.now()-Z.t0)},100);
+ zItem();
+}
+function zItem(){
+ const it=Z.items[Z.i];
+ $('#zn').textContent=`${Z.i+1} von ${Z.items.length}`;
+ $('#zbar').style.width=(Z.i/Z.items.length*100)+'%';
+ $('#zitem').textContent=it.t;$('#zitem').classList.remove('shake');
+ $('#zfb').textContent='';$('#zfb').className='zfb';
+ document.querySelectorAll('.bucket').forEach(b=>b.classList.remove('ok','bad'));
+ Z.lock=false;
+}
+function zPick(id){
+ if(Z.lock||!Z.timer)return;const it=Z.items[Z.i];if(!it)return;Z.lock=true;
+ const run=Z.run,right=id===it.c.id;
+ mark(it.c.id+':'+it.t,right);
+ const bk=document.querySelector(`.bucket[data-c="${id}"]`),ok=document.querySelector(`.bucket[data-c="${it.c.id}"]`);
+ ok.classList.add('ok');
+ const fb=$('#zfb');
+ if(right){fb.textContent='Richtig!';fb.className='zfb ok'}
+ else{Z.err++;Z.wrong.push(it);bk.classList.add('bad');$('#ze').textContent=Z.err;fb.textContent=`Falsch, richtig ist: ${it.c.name}`;fb.className='zfb bad';const el=$('#zitem');el.classList.remove('shake');void el.offsetWidth;el.classList.add('shake')}
+ setTimeout(()=>{if(run!==Z.run)return;Z.i++;if(Z.i<Z.items.length)zItem();else zEnd()},right?450:1600);
+}
+function zEnd(){
+ const time=performance.now()-Z.t0,total=time+Z.err*5000;zStop();
+ let rec2=false;
+ if(Z.mode==='mix'){const best=store.get('zbest',{});if(best[Z.set]==null||total<best[Z.set]){best[Z.set]=total;store.set('zbest',best);rec2=true}}
+ $('#zstage').innerHTML=`<div class="panel done"><div class="big">${fmt(total)}</div><p style="font-size:18px;font-weight:600;margin-top:10px">${fmt(time)} Zeit + ${Z.err} Fehler × 5 s${rec2?' · Neue Bestzeit!':''}</p>${Z.wrong.length?`<div class="review"><h3>Diese Begriffe waren falsch:</h3>${Z.wrong.map(w=>`<div>${esc(w.t)}<span>gehört zu: <strong>${esc(w.c.name)}</strong></span></div>`).join('')}</div>`:'<p class="lead" style="margin:10px auto 0">Fehlerfrei!</p>'}<div class="row"><button class="btn main" id="zagain">Nochmal</button><button class="btn" id="zback">Andere Einstellung</button><a class="btn" href="#fortschritt">Fortschritt</a></div></div>`;
+ $('#zagain').onclick=zStart;$('#zback').onclick=zSetup;
+}
+
+/* ---------- Fortschritt ---------- */
+function pRow(c){
+ const its=itemsOf(c.id),m=mastery(its),k=counts(its);
+ const parts=[k.sicher&&`${k.sicher} sicher`,k.lernt&&`${k.lernt} in Arbeit`,k.schwach&&`${k.schwach} schwach`,k.neu&&`${k.neu} neu`].filter(Boolean).join(' · ');
+ return `<div class="prow"><div class="nm"><span class="sw" style="--c:${c.c}"></span><span>${esc(c.name)}<small>${esc(parts)}</small></span></div><div class="meter" role="img" aria-label="${m} Prozent gelernt"><i style="width:${m}%;background:${mcol(m)}"></i></div><div class="pv"><b>${m} %</b><button class="btn sm" data-cq="${c.id}">Üben</button></div></div>`;
+}
+function pRender(){
+ const all=mastery(ITEMS),k=counts(ITEMS),N=ITEMS.length;
+ const seg=(n,cls)=>n?`<span class="${cls}" style="width:${n/N*100}%"></span>`:'';
+ const hard=ITEMS.filter(x=>rec(x.key).w>0&&rec(x.key).b<3).sort((a,b)=>rec(b.key).w-rec(a.key).w||rec(a.key).b-rec(b.key).b).slice(0,8);
+ const weakCats=[...AUFG,...PRIN,...EXTRA].map(c=>[catM(c.id),c]).sort((a,b)=>a[0]-b[0]);
+ const tip=k.neu===N?'Du hast noch nichts geübt. Starte mit einem Quiz oder den Karteikarten, dann siehst du hier, was schon sitzt.':all===100?'Alles sicher! Wiederhole ab und zu, damit es so bleibt.':`Am meisten Übung braucht gerade: ${weakCats.filter(p=>p[0]<100).slice(0,2).map(p=>p[1].name).join(' und ')}.`;
+ $('#pstage').innerHTML=`<div class="panel ptop"><div class="ring" style="--p:${all}"><div><b>${all} %</b><span>gelernt</span></div></div><div><p class="ptip">${esc(tip)}</p><div class="sbar" role="img" aria-label="${k.sicher} sicher, ${k.lernt} in Arbeit, ${k.schwach} schwach, ${k.neu} neu">${seg(k.sicher,'s-ok')}${seg(k.lernt,'s-mid')}${seg(k.schwach,'s-bad')}</div><div class="legend"><span><i class="s-ok"></i>${k.sicher} sicher</span><span><i class="s-mid"></i>${k.lernt} in Arbeit</span><span><i class="s-bad"></i>${k.schwach} schwach</span><span><i class="s-neu"></i>${k.neu} neu</span></div><div class="row" style="justify-content:flex-start"><button class="btn main" id="pweak">Schwächen im Quiz üben</button><button class="btn" id="pcards2">Schwächen als Karten</button></div></div></div>
+ <div class="pgroup"><h3>Staatsaufgaben</h3>${AUFG.map(pRow).join('')}</div>
+ <div class="pgroup"><h3>Strukturprinzipien</h3>${PRIN.map(pRow).join('')}</div>
+ <div class="pgroup"><h3>Grundlagen</h3>${EXTRA.map(pRow).join('')}</div>
+ ${hard.length?`<div class="pgroup"><h3>Hier machst du die meisten Fehler</h3><div class="review">${hard.map(x=>`<div>${esc(x.label)}<span>${esc(CAT[x.cat].name)} · ${rec(x.key).w}× falsch · ${status(x.key)==='schwach'?'noch schwach':'wird besser'}</span></div>`).join('')}</div></div>`:''}
+ <div class="pgroup"><p class="best">So funktioniert es: Jeder Begriff hat drei Stufen. Jede richtige Antwort bringt ihn eine Stufe höher, nach drei richtigen Antworten ist er sicher. Eine falsche Antwort setzt ihn auf null zurück. Karteikarten zählen als Selbsteinschätzung: „Gewusst“ bringt ihre Begriffe mindestens auf Stufe 1, „Nochmal“ eine Stufe zurück. Der Fortschritt wird nur in diesem Browser gespeichert.</p><div class="row" style="justify-content:flex-start" id="preset"><button class="btn sm" id="pres">Fortschritt zurücksetzen</button></div></div>`;
+ $('#pweak').onclick=()=>{Q.topic='weak';Q.len=10;qStart();location.hash='quiz'};
+ $('#pcards2').onclick=()=>{F.deck='weak';fSeg();fStart();location.hash='karten'};
+ $('#pstage').querySelectorAll('[data-cq]').forEach(b=>b.onclick=()=>{Q.topic='cat:'+b.dataset.cq;qStart();location.hash='quiz'});
+ $('#pres').onclick=()=>{$('#preset').innerHTML='<span style="align-self:center;font-weight:600">Wirklich den ganzen Fortschritt löschen?</span><button class="btn sm no" id="pyes">Ja, löschen</button><button class="btn sm" id="pno">Abbrechen</button>';$('#pyes').onclick=()=>{P={};store.set('prog',P);pRender()};$('#pno').onclick=pRender};
+}
+
+/* ---------- Navigation & Tasten ---------- */
+const VIEWS=['lernen','karten','quiz','zuordnen','fortschritt'];
+let cur='';
+function route(){
+ const h=location.hash.slice(1),v=VIEWS.includes(h)?h:'lernen';
+ if(v===cur)return;
+ if(cur==='zuordnen')zSetup();
+ cur=v;
+ if(v==='fortschritt')pRender();
+ if(v==='lernen')badges();
+ if(v==='quiz'&&!Q.list.length)qSetup();
+ VIEWS.forEach(x=>{$('#v-'+x).hidden=x!==v;document.querySelector(`[data-nav="${x}"]`).setAttribute('aria-current',x===v?'page':'false')});
+ window.scrollTo(0,0);
+}
+document.addEventListener('keydown',e=>{
+ if(e.ctrlKey||e.metaKey||e.altKey||/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName))return;
+ const d=Number(e.key);
+ if(cur==='karten'&&F.queue.length&&F.flipped&&(e.key==='1'||e.key==='2')){e.preventDefault();fAnswer(e.key==='2')}
+ else if(cur==='karten'&&F.queue.length&&!F.flipped&&e.key===' '&&!(e.target.closest&&e.target.closest('button,a,[role=button]'))){e.preventDefault();fFlip()}
+ else if(cur==='quiz'&&Q.list.length&&!Q.done&&d>=1&&d<=9){e.preventDefault();qAnswer(d-1)}
+ else if(cur==='quiz'&&Q.list.length&&Q.done&&e.key==='Enter'&&e.target.id!=='qnext'){e.preventDefault();qNext()}
+ else if(cur==='zuordnen'&&Z.timer&&d>=1&&d<=catsOf(Z.set).length){e.preventDefault();zPick(catsOf(Z.set)[d-1].id)}
+});
+window.addEventListener('hashchange',route);
+fStart();qSetup();zSetup();route();
+}
+</script>
+</body>
+</html>
