@@ -676,6 +676,7 @@ document.addEventListener('keydown',e=>{
  else if(cur==='zuordnen'&&Z.timer&&d>=1&&d<=catsOf(Z.set).length){e.preventDefault();zPick(catsOf(Z.set)[d-1].id)}
 });
 window.addEventListener('hashchange',route);
+const topRO=new ResizeObserver(()=>{const t=$('.top');document.documentElement.style.scrollPaddingTop=(getComputedStyle(t).position==='sticky'?t.offsetHeight+12:16)+'px'});topRO.observe($('.top'));
 fStart();qSetup();zSetup();route();
 }
 </script>
