@@ -5,6 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Staatsaufgaben und Strukturprinzipien</title>
 <meta name="claude:search" content="Deutsche Lernseite zu den sieben Aufgaben eines modernen Staates und den fünf Strukturprinzipien unseres Staates. Man lernt am Staatshaus mit Säulen und Fundament, übt mit Karteikarten, macht ein Quiz, ordnet Begriffe auf Zeit zu und sieht seinen Lernfortschritt mit gezieltem Üben der Schwächen. Bunte Karten im Stil eines Arbeitsblatts, ähnlich einer Lernkarten- und Quiz-App.">
+<meta name="theme-color" content="#fff3e6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#17161a" media="(prefers-color-scheme: dark)">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23fff3e6'/%3E%3Cpolygon points='6,25 32,8 58,25' fill='%23c4633f'/%3E%3Crect x='9' y='26' width='46' height='4' fill='%23a84d2a'/%3E%3Crect x='11' y='31' width='6' height='18' fill='%23bfe0ab'/%3E%3Crect x='20' y='31' width='6' height='18' fill='%23ffd970'/%3E%3Crect x='29' y='31' width='6' height='18' fill='%23b7c9ec'/%3E%3Crect x='38' y='31' width='6' height='18' fill='%23f6a5a1'/%3E%3Crect x='47' y='31' width='6' height='18' fill='%23e7a3d6'/%3E%3Crect x='7' y='49' width='50' height='7' rx='2' fill='%23f2b183'/%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Lexend:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -34,7 +38,7 @@ button{font:inherit;color:inherit}
 .top{background:var(--bg);border-bottom:1px solid var(--line)}
 .top .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:10px 20px;padding-block:12px}
 .brand{font-weight:700;font-size:18px;letter-spacing:-.01em;margin-right:auto;display:flex;align-items:center;gap:10px}
-.brand svg{width:30px;height:30px;flex:none}
+.brand svg{width:34px;height:34px;flex:none;border-radius:9px;box-shadow:0 0 0 1px var(--line)}
 nav{position:fixed;left:0;right:0;bottom:0;z-index:20;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:2px;background:var(--bg);border-top:1px solid var(--line);padding:6px max(4px,env(safe-area-inset-left,0px)) calc(6px + env(safe-area-inset-bottom,0px)) max(4px,env(safe-area-inset-right,0px));box-shadow:0 -6px 18px rgba(0,0,0,.07)}
 nav a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:58px;padding:4px 1px;border-radius:12px;color:var(--mute);text-decoration:none;font-weight:600;font-size:12px;line-height:1.1;letter-spacing:-.02em;text-align:center;white-space:nowrap}
 nav a i{font-size:23px}
@@ -44,27 +48,39 @@ a:focus-visible,button:focus-visible,[role=button]:focus-visible{outline:3px sol
 .lead{color:var(--mute);margin-top:8px;max-width:62ch}
 .hide-sm{display:none}
 .playing .lead{display:none}
-/* house */
-.house{max-width:960px;margin:22px auto 0}
-.roof{position:relative;height:clamp(84px,15vw,150px)}
-.roof svg{position:absolute;inset:0;width:100%;height:100%}
-.roof span{position:absolute;left:0;right:0;bottom:16%;text-align:center;color:#fff;font-weight:600;font-size:clamp(14px,2vw,19px)}
-.pillars{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(8px,2vw,22px);padding:0 5%}
-.pillar{position:relative;height:200px;border:0;border-radius:4px 4px 0 0;cursor:pointer;color:var(--card);font-weight:600;font-size:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:18px 2px;background-color:var(--c);background-image:linear-gradient(90deg,rgba(255,255,255,.5),rgba(255,255,255,0) 35%,rgba(0,0,0,0) 62%,rgba(0,0,0,.16));transition:transform .2s}
-.pillar span{writing-mode:vertical-rl;transform:rotate(180deg);white-space:nowrap}
-.pillar>i{font-size:20px;opacity:.85}
-.pillar::before,.pillar::after{content:"";position:absolute;left:-7%;right:-7%;height:12px;background:var(--c);filter:brightness(.88);border-radius:3px}
-.pillar::before{top:0}
-.pillar::after{bottom:0}
-.found{display:flex;gap:12px;align-items:flex-start;background:#f2b183;color:var(--card);border-radius:0 0 12px 12px;padding:14px 14px 16px;box-shadow:inset 0 6px 0 rgba(0,0,0,.08)}
-.found>i{font-size:24px;margin-top:-1px}
+/* house: an illustrated scene, full width, sky behind, house standing on steps */
+.scene{margin:-22px calc(50% - 50vw) 0;padding:22px max(16px,4vw) 34px;background:linear-gradient(180deg,#fff3e6 0%,#fdecdc 62%,var(--bg) 100%)}
+.scene-in{max-width:calc(1160px - 2*max(16px,4vw));margin:0 auto}
+:root[data-theme=dark] .scene{background:linear-gradient(180deg,#24202f 0%,#1d1b25 62%,var(--bg) 100%)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .scene{background:linear-gradient(180deg,#24202f 0%,#1d1b25 62%,var(--bg) 100%)}}
+.house{position:relative;max-width:960px;margin:26px auto 0;isolation:isolate}
+.sky{position:absolute;right:6%;top:-18px;width:clamp(54px,9vw,86px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#ffd48a 0 55%,rgba(255,212,138,.35) 56% 70%,transparent 71%);z-index:-1}
+:root[data-theme=dark] .sky{background:radial-gradient(circle at 40% 40%,#f6ecd2 0 50%,transparent 51%);box-shadow:none;filter:drop-shadow(0 0 14px rgba(246,236,210,.35))}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .sky{background:radial-gradient(circle at 40% 40%,#f6ecd2 0 50%,transparent 51%);filter:drop-shadow(0 0 14px rgba(246,236,210,.35))}}
+.roof{position:relative;height:clamp(92px,16vw,160px)}
+.roof svg{position:absolute;inset:0;width:100%;height:100%;filter:drop-shadow(0 4px 0 rgba(90,36,16,.25))}
+.roof span{position:absolute;left:0;right:0;bottom:15%;text-align:center;color:#7a3518;font-weight:700;font-size:clamp(13px,1.9vw,18px);letter-spacing:-.01em}
+.entab{height:14px;margin:0 2.5%;background:linear-gradient(#c8693f,#a84d2a);border-radius:2px;position:relative;margin-bottom:9px}
+.entab::after{content:"";position:absolute;left:1.5%;right:1.5%;top:100%;height:7px;background:repeating-linear-gradient(90deg,#8f3f22 0 8px,transparent 8px 15px)}
+.pillars{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(8px,2vw,22px);padding:0 6%}
+.pillar{position:relative;height:200px;border:0;border-radius:3px 3px 0 0;cursor:pointer;color:var(--card);font-weight:600;font-size:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:22px 2px;background-color:var(--c);background-image:linear-gradient(90deg,rgba(255,255,255,.55),rgba(255,255,255,0) 32%,rgba(0,0,0,0) 60%,rgba(0,0,0,.18)),repeating-linear-gradient(90deg,rgba(0,0,0,.06) 0 2px,transparent 2px 8px);transition:transform .2s,filter .2s}
+.pillar span{writing-mode:vertical-rl;transform:rotate(180deg);white-space:nowrap;background:rgba(255,255,255,.62);padding:8px 3px;border-radius:99px}
+.pillar>i{width:30px;height:30px;display:grid;place-items:center;font-size:17px;background:rgba(255,255,255,.62);border-radius:50%;opacity:1}
+.pillar::before,.pillar::after{content:"";position:absolute;left:-9%;right:-9%;height:9px;background:var(--c);filter:brightness(.86);border-radius:2px}
+.pillar::before{top:0;box-shadow:0 9px 0 -3px var(--c)}
+.pillar::after{bottom:0;box-shadow:0 -9px 0 -3px var(--c)}
+.found{position:relative;display:flex;gap:12px;align-items:flex-start;background-color:#f2b183;background-image:linear-gradient(rgba(255,255,255,.18),rgba(0,0,0,.05)),repeating-linear-gradient(90deg,transparent 0 79px,rgba(120,60,20,.10) 79px 80px);color:var(--card);border-radius:4px;padding:14px 14px 16px;box-shadow:inset 0 5px 0 rgba(0,0,0,.08)}
+.found>i{width:34px;height:34px;flex:none;display:grid;place-items:center;font-size:19px;background:rgba(255,255,255,.55);border-radius:10px}
 .found b{font-size:17px}
-.step{height:12px;margin:0 2%;background:#d99a6d;border-radius:0 0 10px 10px}
+.step{height:11px;background:#dda27a;border-radius:0 0 4px 4px}
+.step.s1{margin:0 -1.5%;background:#e3ab84}
+.step.s2{margin:0 -3%;background:#d29468;border-radius:0 0 10px 10px}
+.house::after{content:"";position:absolute;left:-4%;right:-4%;bottom:-16px;height:22px;border-radius:50%;background:radial-gradient(closest-side,rgba(90,40,10,.22),transparent);z-index:-1}
 /* cards */
 .grid2{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;margin-top:22px}
-.card{background:var(--c);color:var(--card);border-radius:14px;overflow:hidden;border:2px solid rgba(0,0,0,.75)}
-.card>header{padding:12px 16px;border-bottom:2px solid rgba(0,0,0,.75);display:flex;align-items:center;gap:6px 10px;flex-wrap:wrap}
-.card>header>i{font-size:22px}
+.card{background:var(--c);color:var(--card);border-radius:16px;overflow:hidden;border:1px solid rgba(0,0,0,.16);box-shadow:0 1px 0 rgba(0,0,0,.05),0 10px 24px -18px rgba(40,20,10,.55)}
+.card>header{padding:12px 16px;border-bottom:1px solid rgba(0,0,0,.12);background:rgba(255,255,255,.3);display:flex;align-items:center;gap:6px 10px;flex-wrap:wrap}
+.card>header>i{width:36px;height:36px;display:grid;place-items:center;font-size:19px;background:rgba(255,255,255,.65);border-radius:10px}
 .card>header h3{font-size:20px}
 .card>header small{font-size:13px;opacity:.75}
 .card .body{padding:14px 16px 18px;display:grid;gap:12px}
@@ -80,9 +96,10 @@ a:focus-visible,button:focus-visible,[role=button]:focus-visible{outline:3px sol
 .cta{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;margin-top:28px}
 /* controls */
 [class^="ri-"],[class*=" ri-"]{line-height:1;font-size:1.15em;flex:none}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 18px;border-radius:12px;border:1px solid var(--line);background:var(--panel);font-weight:600;cursor:pointer;text-decoration:none;color:var(--ink);text-align:center;line-height:1.2}
+.btn{transition:transform .1s,filter .15s,border-color .15s;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 18px;border-radius:12px;border:1px solid var(--line);background:var(--panel);font-weight:600;cursor:pointer;text-decoration:none;color:var(--ink);text-align:center;line-height:1.2}
 .btn i{font-size:18px}
-.btn.main{background:var(--acc);border-color:var(--acc);color:var(--on)}
+.btn.main{background:var(--acc);border-color:var(--acc);color:var(--on);box-shadow:0 6px 16px -10px var(--acc)}
+.btn:active,.bucket:active,.ans:active:not(:disabled),.chip:active,.ibtn:active{transform:scale(.97)}
 .btn:disabled{opacity:.5;cursor:default}
 .btn.sm{min-height:40px;padding:0 14px;font-size:14px}
 .ibtn{display:inline-grid;place-items:center;width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:var(--panel);cursor:pointer;font-size:18px}
@@ -107,6 +124,9 @@ kbd{font:600 12px/1 Lexend,sans-serif;border:1px solid currentColor;border-radiu
 .row{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:18px}
 .row .btn{flex:1 1 140px;max-width:280px}
 .done{text-align:center;padding:26px 16px}
+.medal{width:76px;height:76px;margin:0 auto 14px;border-radius:50%;display:grid;place-items:center;font-size:36px;background:var(--accbg);color:var(--acc)}
+.ring.res{margin:0 auto 14px;--rc:var(--acc);background:conic-gradient(var(--rc) calc(var(--p)*1%),var(--line) 0)}
+.ring.res b{font-size:30px}
 .big{font-size:clamp(44px,12vw,68px);font-weight:700;letter-spacing:-.03em;line-height:1}
 .best{font-size:14px;color:var(--mute);margin-top:16px}
 /* flashcards: both faces share one grid cell, so the card grows to fit the longer side */
@@ -114,9 +134,11 @@ kbd{font:600 12px/1 Lexend,sans-serif;border:1px solid currentColor;border-radiu
 .inner{display:grid;transition:transform .55s cubic-bezier(.3,.7,.3,1);transform-style:preserve-3d}
 .flash.flip .inner{transform:rotateY(180deg)}
 .flash.instant .inner{transition:none}
-.face{grid-area:1/1;min-height:270px;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:20px;border:2px solid rgba(0,0,0,.75);background:var(--c);color:var(--card);padding:18px;display:flex;flex-direction:column}
+.face{position:relative;overflow:hidden;grid-area:1/1;min-height:270px;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:22px;border:1px solid rgba(0,0,0,.16);box-shadow:0 14px 30px -20px rgba(40,20,10,.6);background:var(--c);color:var(--card);padding:18px;display:flex;flex-direction:column}
 .face.back{transform:rotateY(180deg)}
-.face .tag{font-size:13px;font-weight:600;opacity:.75}
+.face .tag{position:relative;font-size:13px;font-weight:600;opacity:.75}
+.face .deco{position:absolute;right:-14px;bottom:-18px;font-size:150px;opacity:.13;pointer-events:none}
+.face>*:not(.deco){position:relative}
 .face .tag i{vertical-align:-2px}
 .face.front .q{margin:auto 0;padding-block:16px;font-size:clamp(24px,6vw,34px);font-weight:700;line-height:1.12;letter-spacing:-.02em;text-wrap:balance;overflow-wrap:break-word}
 .face .hint{font-size:15px;opacity:.8}
@@ -151,13 +173,13 @@ kbd{font:600 12px/1 Lexend,sans-serif;border:1px solid currentColor;border-radiu
 .review div span{display:block;color:var(--mute)}
 .review div strong{color:var(--ok)}
 /* sort game */
-.item{margin:12px 0 14px;min-height:92px;border-radius:18px;border:2px dashed var(--acc);display:grid;place-items:center;text-align:center;padding:14px;font-size:clamp(20px,5.4vw,28px);font-weight:600;line-height:1.2;background:var(--bg);overflow-wrap:break-word}
+.item{margin:12px 0 14px;min-height:92px;border-radius:18px;border:2px dashed var(--acc);box-shadow:inset 0 0 0 6px var(--accbg);display:grid;place-items:center;text-align:center;padding:14px;font-size:clamp(20px,5.4vw,28px);font-weight:600;line-height:1.2;background:var(--bg);overflow-wrap:break-word}
 .item.shake{animation:shake .35s}
 @keyframes shake{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
 .buckets{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
-.bucket{min-height:56px;border-radius:14px;border:2px solid rgba(0,0,0,.7);background:var(--c);color:var(--card);font-weight:600;font-size:14px;line-height:1.2;cursor:pointer;padding:8px 10px;display:flex;align-items:center;gap:8px;text-align:left}
+.bucket{min-height:56px;border-radius:14px;border:1px solid rgba(0,0,0,.18);box-shadow:0 6px 14px -12px rgba(40,20,10,.6);transition:transform .1s;background:var(--c);color:var(--card);font-weight:600;font-size:14px;line-height:1.2;cursor:pointer;padding:8px 10px;display:flex;align-items:center;gap:8px;text-align:left}
 .bucket:last-child:nth-child(odd){grid-column:1/-1}
-.bucket>i{font-size:20px}
+.bucket>i{width:30px;height:30px;display:grid;place-items:center;font-size:17px;background:rgba(255,255,255,.6);border-radius:9px;flex:none}
 .bucket kbd{display:none}
 .bucket span,.face.front .q,.qtext,.item,.card>header h3,.nm,.ans{hyphens:auto;-webkit-hyphens:auto;hyphenate-limit-chars:11 4 4}
 .bucket span{overflow-wrap:anywhere}
@@ -263,6 +285,7 @@ footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px;padding
  nav a i{font-size:17px}
  nav a[aria-current=page]{background:var(--acc);border-color:var(--acc);color:var(--on)}
  .view{padding-block:36px 56px}
+ .scene{margin-top:-36px;padding-top:36px;padding-bottom:44px}
  .panel{padding:clamp(20px,3vw,30px)}
  .opts{display:flex;flex-wrap:wrap;gap:14px 24px;align-items:end}
  .seg{display:inline-flex;width:auto}
@@ -277,7 +300,7 @@ footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px;padding
  .buckets.n5 .bucket{flex-basis:15%}
  .buckets.n7 .bucket{flex-basis:22%}
  .bucket{flex:1 1 9.5em;min-height:76px;flex-direction:column;justify-content:center;gap:5px;text-align:center;font-size:15px}
- .bucket>i{font-size:22px}
+ .bucket>i{width:36px;height:36px;font-size:19px}
  .bucket kbd{display:inline-block;margin-left:0}
  .ptop{grid-template-columns:auto minmax(0,1fr);justify-items:stretch;text-align:left;gap:clamp(18px,3vw,34px)}
  .ptop .legend,.ptop .row{justify-content:flex-start!important}
@@ -291,9 +314,9 @@ footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px;padding
  .meter{grid-column:auto;grid-row:auto}
 }
 @media(min-width:760px){
- .pillar{height:clamp(220px,27vw,270px);font-size:clamp(14px,1.7vw,18px);padding:18px 4px}
- .pillar span{writing-mode:horizontal-tb;transform:none}
- .pillar>i{font-size:clamp(22px,2.6vw,28px)}
+ .pillar{height:clamp(220px,27vw,280px);font-size:clamp(14px,1.6vw,17px);padding:24px 4px}
+ .pillar span{writing-mode:horizontal-tb;transform:none;padding:5px 12px}
+ .pillar>i{width:40px;height:40px;font-size:21px}
 }
 @media(min-width:1100px){
  .grid3{grid-template-columns:repeat(3,minmax(0,1fr))}
@@ -313,7 +336,7 @@ footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px;padding
 <body>
 <header class="top">
   <div class="wrap">
-    <div class="brand"><svg viewBox="0 0 30 30" aria-hidden="true"><polygon points="2,12 15,3 28,12" fill="#c4633f"/><rect x="5" y="13" width="3.5" height="11" fill="#bfe0ab"/><rect x="10.5" y="13" width="3.5" height="11" fill="#ffd970"/><rect x="16" y="13" width="3.5" height="11" fill="#b7c9ec"/><rect x="21.5" y="13" width="3.5" height="11" fill="#f6a5a1"/><rect x="3" y="24" width="24" height="4" rx="1" fill="#f2b183"/></svg>Staat lernen</div>
+    <div class="brand"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#fff3e6"/><polygon points="6,25 32,8 58,25" fill="#c4633f"/><rect x="9" y="26" width="46" height="4" fill="#a84d2a"/><rect x="11" y="31" width="6" height="18" fill="#bfe0ab"/><rect x="20" y="31" width="6" height="18" fill="#ffd970"/><rect x="29" y="31" width="6" height="18" fill="#b7c9ec"/><rect x="38" y="31" width="6" height="18" fill="#f6a5a1"/><rect x="47" y="31" width="6" height="18" fill="#e7a3d6"/><rect x="7" y="49" width="50" height="7" rx="2" fill="#f2b183"/></svg>Staat lernen</div>
     <a class="who" id="who" href="#fortschritt" hidden><i class="ri-user-3-line" aria-hidden="true"></i><span id="whoname"></span></a>
     <nav aria-label="Bereiche">
       <a href="#lernen" data-nav="lernen"><i class="ri-book-open-line" aria-hidden="true"></i><span>Lernen</span></a>
@@ -327,18 +350,23 @@ footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px;padding
 
 <main>
 <section class="view wrap" id="v-lernen">
+  <div class="scene"><div class="scene-in">
   <h2>Die Strukturprinzipien unseres Staates</h2>
   <p class="lead">Das Staatshaus: Fünf Säulen tragen das Dach, das Fundament ist das Grundgesetz. Tippe auf eine Säule, um direkt zu ihrer Erklärung zu springen.</p>
   <div class="mode"><span class="mlabel">Lernmodus</span><div class="seg" id="lmode"><button data-v="read" aria-pressed="true"><i class="ri-book-open-line" aria-hidden="true"></i> Lesen</button><button data-v="test" aria-pressed="false"><i class="ri-eye-off-line" aria-hidden="true"></i> Selbsttest</button></div><p class="mhint" id="mhint">Im Selbsttest sind die Inhalte verdeckt. Überlege erst, was auf der Karte steht, und tippe dann zum Aufdecken.</p></div>
   <div class="house">
+    <div class="sky" aria-hidden="true"></div>
     <div class="roof">
-      <svg viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="rg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d9774f"/><stop offset="1" stop-color="#b4532f"/></linearGradient></defs><polygon points="0,40 50,1 100,40" fill="url(#rg)"/><polygon points="50,1 100,40 50,40" fill="#000" opacity=".1"/><rect x="0" y="37.5" width="100" height="2.5" fill="#8f3f22"/></svg>
+      <svg viewBox="0 0 400 120" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="rg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e3875b"/><stop offset="1" stop-color="#b4532f"/></linearGradient><linearGradient id="tg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbe6d6"/><stop offset="1" stop-color="#f3cdb2"/></linearGradient><pattern id="tiles" width="14" height="9" patternUnits="userSpaceOnUse"><path d="M0 8.5H14" stroke="#5a2410" stroke-opacity=".16"/><path d="M7 0V9" stroke="#5a2410" stroke-opacity=".08"/></pattern></defs><polygon points="0,120 200,2 400,120" fill="url(#rg)"/><polygon points="0,120 200,2 400,120" fill="url(#tiles)"/><polygon points="200,2 400,120 200,120" fill="#3a1608" opacity=".13"/><polygon points="70,112 200,36 330,112" fill="url(#tg)"/><polyline points="0,120 200,2 400,120" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="2.5"/></svg>
       <span>Strukturprinzipien</span>
     </div>
+    <div class="entab" aria-hidden="true"></div>
     <div class="pillars" id="pillars"></div>
     <div class="found"><i class="ri-file-text-line" aria-hidden="true"></i><span><b>Fundament:</b> Grundgesetz (= Verfassung), in Artikel 20 &amp; 28 festgelegt, Schutz durch die Ewigkeitsklausel</span></div>
-    <div class="step"></div>
+    <div class="step s1" aria-hidden="true"></div>
+    <div class="step s2" aria-hidden="true"></div>
   </div>
+  </div></div>
   <aside class="merk"><h3><i class="ri-lightbulb-flash-line" aria-hidden="true"></i> Merkhilfe: 4 Säulen in einem Satz</h3><p>Art. 20 Abs. 1 GG: „Die Bundes<mark style="--c:#e7a3d6">republik</mark> Deutschland ist ein <mark style="--c:#ffe08a">demokratischer</mark> und <mark style="--c:#cfdcf5">sozialer</mark> <mark style="--c:#f6a5a1">Bundesstaat</mark>.“</p><p>Die fünfte Säule, der <mark style="--c:#bfe0ab">Rechtsstaat</mark>, steht in Art. 28 Abs. 1 GG: „… des republikanischen, demokratischen und sozialen Rechtsstaates …“</p><p class="msrc">Lernhilfe, nicht vom Arbeitsblatt. Zitate aus dem Grundgesetz.</p></aside>
   <div class="grid2 grid3" id="pcards"></div>
 
@@ -553,8 +581,8 @@ function fSeg(){[...$('#fdeck').children].forEach(x=>x.setAttribute('aria-presse
 function fRender(fresh){
  const st=$('#fstage');
  if(!F.queue.length){
-  st.innerHTML=F.total?`<div class="panel done"><div class="big">Geschafft!</div><p class="lead" style="margin:12px auto 0">Du kennst alle ${F.total} Karten dieses Stapels.</p><div class="row"><button class="btn main" id="fagain">${ico('restart-line')}Nochmal von vorn</button><a class="btn" href="#fortschritt">${ico('bar-chart-2-line')}Fortschritt ansehen</a></div></div>`
-   :`<div class="panel done"><div class="big">Alles sicher!</div><p class="lead" style="margin:12px auto 0">In keiner Kategorie gibt es gerade Schwächen und nichts ist zum Wiederholen fällig. Übe zur Sicherheit noch einmal alles.</p><div class="row"><button class="btn main" id="fagain">${ico('stack-line')}Alle Karten üben</button></div></div>`;
+  st.innerHTML=F.total?`<div class="panel done"><div class="medal">${ico('medal-line')}</div><div class="big">Geschafft!</div><p class="lead" style="margin:12px auto 0">Du kennst alle ${F.total} Karten dieses Stapels.</p><div class="row"><button class="btn main" id="fagain">${ico('restart-line')}Nochmal von vorn</button><a class="btn" href="#fortschritt">${ico('bar-chart-2-line')}Fortschritt ansehen</a></div></div>`
+   :`<div class="panel done"><div class="medal">${ico('shield-check-line')}</div><div class="big">Alles sicher!</div><p class="lead" style="margin:12px auto 0">In keiner Kategorie gibt es gerade Schwächen und nichts ist zum Wiederholen fällig. Übe zur Sicherheit noch einmal alles.</p><div class="row"><button class="btn main" id="fagain">${ico('stack-line')}Alle Karten üben</button></div></div>`;
   $('#fagain').onclick=()=>{if(!F.total){F.deck='all';fSeg()}fStart()};return;
  }
  const k=F.queue[0];
@@ -569,7 +597,7 @@ function fRender(fresh){
  fl.classList.add('instant');fl.classList.remove('flip');void fl.offsetWidth;
  $('#ffront').style.setProperty('--c',k.c);$('#fback').style.setProperty('--c',k.c);
  const m=catM(k.cat);
- $('#ffront').innerHTML=`<span class="tag">${ico(CAT[k.cat].ic)} ${esc(k.tag)} · Lernstand ${m} %</span><p class="q">${esc(k.q)}</p>${k.hint?`<span class="hint">${esc(k.hint)}</span>`:''}<span class="try">Erst im Kopf beantworten, dann umdrehen.</span>`;
+ $('#ffront').innerHTML=`<i class="ri-${CAT[k.cat].ic} deco" aria-hidden="true"></i><span class="tag">${ico(CAT[k.cat].ic)} ${esc(k.tag)} · Lernstand ${m} %</span><p class="q">${esc(k.q)}</p>${k.hint?`<span class="hint">${esc(k.hint)}</span>`:''}<span class="try">Erst im Kopf beantworten, dann umdrehen.</span>`;
  $('#fback').innerHTML=`<span class="tag">${esc(k.tag)}</span><h3>${esc(k.title)}</h3>${list(k.items)}${k.note?`<p class="note">${esc(k.note)}</p>`:''}`;
  $('#fback').scrollTop=0;
  void fl.offsetWidth;fl.classList.remove('instant');
@@ -660,7 +688,7 @@ function qResult(){
  const n=Q.list.filter(q=>!q.rep).length,pct=Math.round(Q.score/n*100);
  if(!Q.retry&&n>=10&&TOPICS[Q.topic]&&Q.topic!=='weak'){const best=store.get('best',{});if(best[Q.topic]==null||pct>best[Q.topic]){best[Q.topic]=pct;store.set('best',best)}}
  const msg=pct===100?'Perfekt! Alles richtig.':pct>=80?'Sehr gut, fast alles sitzt.':pct>=50?'Gut, aber da geht noch was.':'Weiter üben, das wird!';
- $('#qstage').innerHTML=`<div class="panel done"><div class="big">${Q.score} / ${n}</div><p style="font-size:20px;font-weight:600;margin-top:10px">${pct} % · ${msg}</p><p class="best">Dein Gesamtfortschritt: ${mastery(ITEMS)} %</p>${Q.wrong.length?`<div class="review"><h3>Das solltest du wiederholen:</h3>${Q.wrong.map(q=>`<div>${esc(q.q)}<span>Richtig: <strong>${esc(q.a)}</strong></span></div>`).join('')}</div>`:''}<div class="row">${Q.wrong.length?'<button class="btn main" id="qwrong">'+ico('restart-line')+'Falsche wiederholen</button>':''}<button class="btn${Q.wrong.length?'':' main'}" id="qweak">${ico('focus-3-line')}Schwächen üben</button><button class="btn" id="qnew">${ico('add-line')}Neues Quiz</button><a class="btn" href="#fortschritt">${ico('bar-chart-2-line')}Fortschritt</a></div></div>`;
+ $('#qstage').innerHTML=`<div class="panel done"><div class="ring res" style="--p:${pct};--rc:${mcol(pct)}"><div><b>${Q.score}/${n}</b><span>${pct} % richtig</span></div></div><p style="font-size:20px;font-weight:600">${pct===100?ico('trophy-line')+' ':''}${msg}</p><p class="best">Dein Gesamtfortschritt: ${mastery(ITEMS)} %</p>${Q.wrong.length?`<div class="review"><h3>Das solltest du wiederholen:</h3>${Q.wrong.map(q=>`<div>${esc(q.q)}<span>Richtig: <strong>${esc(q.a)}</strong></span></div>`).join('')}</div>`:''}<div class="row">${Q.wrong.length?'<button class="btn main" id="qwrong">'+ico('restart-line')+'Falsche wiederholen</button>':''}<button class="btn${Q.wrong.length?'':' main'}" id="qweak">${ico('focus-3-line')}Schwächen üben</button><button class="btn" id="qnew">${ico('add-line')}Neues Quiz</button><a class="btn" href="#fortschritt">${ico('bar-chart-2-line')}Fortschritt</a></div></div>`;
  Q.done=false;Q.list=[];
  if(Q.wrong.length)$('#qwrong').onclick=()=>qStart(true);
  $('#qweak').onclick=()=>{Q.topic='weak';Q.len=10;qStart()};
@@ -722,7 +750,7 @@ function zEnd(){
  const time=performance.now()-Z.t0,total=time+Z.err*5000;zStop();
  let rec2=false;
  if(Z.mode==='mix'){const best=store.get('zbest',{});if(best[Z.set]==null||total<best[Z.set]){best[Z.set]=total;store.set('zbest',best);rec2=true}}
- $('#zstage').innerHTML=`<div class="panel done"><div class="big">${fmt(total)}</div><p style="font-size:18px;font-weight:600;margin-top:10px">${fmt(time)} Zeit + ${Z.err} Fehler × 5 s${rec2?' · Neue Bestzeit!':''}</p>${Z.wrong.length?`<div class="review"><h3>Diese Begriffe waren falsch:</h3>${Z.wrong.map(w=>`<div>${esc(w.t)}<span>gehört zu: <strong>${esc(w.c.name)}</strong></span></div>`).join('')}</div>`:'<p class="lead" style="margin:10px auto 0">Fehlerfrei!</p>'}<div class="row"><button class="btn main" id="zagain">${ico('restart-line')}Nochmal</button><button class="btn" id="zback">${ico('settings-3-line')}Andere Einstellung</button><a class="btn" href="#fortschritt">${ico('bar-chart-2-line')}Fortschritt</a></div></div>`;
+ $('#zstage').innerHTML=`<div class="panel done"><div class="medal">${ico(Z.err?'timer-line':'timer-flash-line')}</div><div class="big">${fmt(total)}</div><p style="font-size:18px;font-weight:600;margin-top:10px">${fmt(time)} Zeit + ${Z.err} Fehler × 5 s${rec2?' · Neue Bestzeit!':''}</p>${Z.wrong.length?`<div class="review"><h3>Diese Begriffe waren falsch:</h3>${Z.wrong.map(w=>`<div>${esc(w.t)}<span>gehört zu: <strong>${esc(w.c.name)}</strong></span></div>`).join('')}</div>`:'<p class="lead" style="margin:10px auto 0">Fehlerfrei!</p>'}<div class="row"><button class="btn main" id="zagain">${ico('restart-line')}Nochmal</button><button class="btn" id="zback">${ico('settings-3-line')}Andere Einstellung</button><a class="btn" href="#fortschritt">${ico('bar-chart-2-line')}Fortschritt</a></div></div>`;
  $('#zagain').onclick=zStart;$('#zback').onclick=zSetup;
 }
 
