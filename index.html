@@ -190,6 +190,31 @@ kbd{font:600 12px/1 Lexend,sans-serif;border:1px solid currentColor;border-radiu
 .sw i{font-size:17px}
 .pv{display:flex;align-items:center;gap:10px;justify-content:flex-end}
 .pv b{white-space:nowrap;min-width:3.2em;text-align:right}
+/* profiles */
+.who{display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:0 12px;border-radius:999px;background:var(--accbg);color:var(--acc);font-weight:600;font-size:14px;text-decoration:none;max-width:45vw}
+.who span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.prof{margin-bottom:18px}
+.profhead h3 i{vertical-align:-3px;color:var(--acc)}
+.profhead .best{margin-top:6px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.chip{display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--bg);cursor:pointer;font-weight:600;max-width:100%}
+.chip span{overflow-wrap:anywhere}
+.chip[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:var(--on)}
+.chip.add{border-style:dashed;color:var(--mute)}
+.pacts{justify-content:flex-start;margin-top:10px}
+.pacts .btn,.backup .btn,.pform .btn,.pconfirm .btn{flex:0 0 auto}
+.pform{margin-top:14px}
+.prowf{display:flex;flex-wrap:wrap;gap:8px}
+.prowf input{flex:1 1 180px}
+.flabel{display:block;font-size:14px;color:var(--mute);margin:14px 0 6px}
+input,textarea{font:16px/1.4 Lexend,system-ui,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 12px;min-height:44px;width:100%}
+textarea{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:14px;resize:vertical;word-break:break-all}
+input:focus-visible,textarea:focus-visible{outline:3px solid var(--acc2);outline-offset:1px}
+.backup{margin-top:16px;border-top:1px solid var(--line);padding-top:12px}
+.backup summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center;gap:8px}
+.bmsg{align-self:center;font-size:14px;color:var(--mute)}
+.pconfirm{justify-content:flex-start}
+.pconfirm span{align-self:center;font-weight:600}
 footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px;padding:22px 0 24px}
 
 /* large phones and tablets */
@@ -257,6 +282,7 @@ footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px;padding
 <header class="top">
   <div class="wrap">
     <div class="brand"><svg viewBox="0 0 30 30" aria-hidden="true"><polygon points="2,12 15,3 28,12" fill="#c4633f"/><rect x="5" y="13" width="3.5" height="11" fill="#bfe0ab"/><rect x="10.5" y="13" width="3.5" height="11" fill="#ffd970"/><rect x="16" y="13" width="3.5" height="11" fill="#b7c9ec"/><rect x="21.5" y="13" width="3.5" height="11" fill="#f6a5a1"/><rect x="3" y="24" width="24" height="4" rx="1" fill="#f2b183"/></svg>Staat lernen</div>
+    <a class="who" id="who" href="#fortschritt" hidden><i class="ri-user-3-line" aria-hidden="true"></i><span id="whoname"></span></a>
     <nav aria-label="Bereiche">
       <a href="#lernen" data-nav="lernen"><i class="ri-book-open-line" aria-hidden="true"></i><span>Lernen</span></a>
       <a href="#karten" data-nav="karten"><i class="ri-stack-line" aria-hidden="true"></i><span class="t-s">Karten</span><span class="t-l">Karteikarten</span></a>
@@ -390,7 +416,21 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const shuffle=a=>{const b=a.slice();for(let i=b.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]]}return b};
 const pick=(a,n)=>shuffle(a).slice(0,n);
 const flat=h=>h.flatMap(x=>typeof x==='string'?[x]:[x.t,...x.sub]);
-const store={get(k,d){try{const v=localStorage.getItem('staat-lernen:'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('staat-lernen:'+k,JSON.stringify(v))}catch(e){}}};
+/* Alles wird nur lokal im Browser gespeichert. Jedes Profil hat eigene Schlüssel: staat-lernen:p:<id>:prog usw. */
+const NS='staat-lernen:';
+const raw={get(k,d){try{const v=localStorage.getItem(NS+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(NS+k,JSON.stringify(v));return true}catch(e){return false}},del(k){try{localStorage.removeItem(NS+k)}catch(e){}}};
+let PROFILES=raw.get('profiles',null);
+if(!Array.isArray(PROFILES)||!PROFILES.length||!PROFILES.every(p=>p&&typeof p.id==='string'&&typeof p.name==='string')){
+ PROFILES=[{id:'p1',name:'Ich'}];
+ ['prog','best','zbest'].forEach(k=>{const v=raw.get(k,null);if(v!=null){raw.set('p:p1:'+k,v);raw.del(k)}});
+ raw.set('profiles',PROFILES);
+}
+let ACTIVE=raw.get('active','p1');
+if(!PROFILES.some(p=>p.id===ACTIVE))ACTIVE=PROFILES[0].id;
+const store={get:(k,d)=>raw.get('p:'+ACTIVE+':'+k,d),set:(k,v)=>raw.set('p:'+ACTIVE+':'+k,v),del:k=>raw.del('p:'+ACTIVE+':'+k)};
+const profName=()=>(PROFILES.find(p=>p.id===ACTIVE)||PROFILES[0]).name;
+let persisted=false;
+function askPersist(){if(persisted)return;persisted=true;try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist().catch(()=>{})}catch(e){}}
 const reduced=()=>window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const list=arr=>'<ul>'+arr.map(x=>typeof x==='string'?`<li>${esc(x)}</li>`:`<li>${esc(x.t)}<ul>${x.sub.map(s=>`<li>${esc(s)}</li>`).join('')}</ul></li>`).join('')+'</ul>';
 const setOf=c=>AUFG.includes(c)?'a':'p';
@@ -408,11 +448,12 @@ AUFG.concat(PRIN).forEach(c=>c.g.forEach(it=>ITEMS.push({key:c.id+':'+it.t,cat:c
 FACTS.forEach(f=>ITEMS.push({key:'f:'+f.q,cat:f.cat,set:f.set,label:f.q,mk:()=>factQ(f)}));
 AUFG.concat(PRIN).forEach(c=>ITEMS.push({key:'k:'+c.id,cat:'ueber',set:'x',label:`„${c.name}“: Staatsaufgabe oder Strukturprinzip?`,mk:()=>kindQ(c)}));
 const IT=Object.fromEntries(ITEMS.map(x=>[x.key,x]));
-let P=store.get('prog',{});
-if(!P||typeof P!=='object')P={};
+let P={};
+function loadP(){P=store.get('prog',{});if(!P||typeof P!=='object'||Array.isArray(P))P={}}
+loadP();
 const rec=k=>P[k]||{b:0,n:0,w:0};
-function mark(k,ok){if(!k||!IT[k])return;const r={...rec(k)};r.n++;if(ok)r.b=Math.min(3,r.b+1);else{r.b=0;r.w++}r.t=Date.now();P[k]=r;store.set('prog',P)}
-function soft(keys,ok){keys.forEach(k=>{const r={...rec(k)};r.n++;r.b=ok?Math.max(r.b,1):Math.max(0,r.b-1);r.t=Date.now();P[k]=r});store.set('prog',P)}
+function mark(k,ok){if(!k||!IT[k])return;askPersist();const r={...rec(k)};r.n++;if(ok)r.b=Math.min(3,r.b+1);else{r.b=0;r.w++}r.t=Date.now();P[k]=r;store.set('prog',P)}
+function soft(keys,ok){askPersist();keys.forEach(k=>{const r={...rec(k)};r.n++;r.b=ok?Math.max(r.b,1):Math.max(0,r.b-1);r.t=Date.now();P[k]=r});store.set('prog',P)}
 const status=k=>{const r=rec(k);return r.n===0?'neu':r.b===0?'schwach':r.b===3?'sicher':'lernt'};
 const itemsOf=id=>ITEMS.filter(x=>x.cat===id);
 const mastery=arr=>arr.length?Math.round(arr.reduce((s,x)=>s+rec(x.key).b,0)/(arr.length*3)*100):0;
@@ -649,16 +690,71 @@ function pRender(){
  const hard=ITEMS.filter(x=>rec(x.key).w>0&&rec(x.key).b<3).sort((a,b)=>rec(b.key).w-rec(a.key).w||rec(a.key).b-rec(b.key).b).slice(0,8);
  const weakCats=[...AUFG,...PRIN,...EXTRA].map(c=>[catM(c.id),c]).sort((a,b)=>a[0]-b[0]);
  const tip=k.neu===N?'Du hast noch nichts geübt. Starte mit einem Quiz oder den Karteikarten, dann siehst du hier, was schon sitzt.':all===100?'Alles sicher! Wiederhole ab und zu, damit es so bleibt.':`Am meisten Übung braucht gerade: ${weakCats.filter(p=>p[0]<100).slice(0,2).map(p=>p[1].name).join(' und ')}.`;
- $('#pstage').innerHTML=`<div class="panel ptop"><div class="ring" style="--p:${all}"><div><b>${all} %</b><span>gelernt</span></div></div><div><p class="ptip">${esc(tip)}</p><div class="sbar" role="img" aria-label="${k.sicher} sicher, ${k.lernt} in Arbeit, ${k.schwach} schwach, ${k.neu} neu">${seg(k.sicher,'s-ok')}${seg(k.lernt,'s-mid')}${seg(k.schwach,'s-bad')}</div><div class="legend"><span><i class="s-ok"></i>${k.sicher} sicher</span><span><i class="s-mid"></i>${k.lernt} in Arbeit</span><span><i class="s-bad"></i>${k.schwach} schwach</span><span><i class="s-neu"></i>${k.neu} neu</span></div><div class="row" style="justify-content:flex-start"><button class="btn main" id="pweak">${ico('focus-3-line')}Schwächen im Quiz üben</button><button class="btn" id="pcards2">${ico('stack-line')}Schwächen als Karten</button></div></div></div>
+ $('#pstage').innerHTML=profPanel()+`<div class="panel ptop"><div class="ring" style="--p:${all}"><div><b>${all} %</b><span>gelernt</span></div></div><div><p class="ptip">${esc(tip)}</p><div class="sbar" role="img" aria-label="${k.sicher} sicher, ${k.lernt} in Arbeit, ${k.schwach} schwach, ${k.neu} neu">${seg(k.sicher,'s-ok')}${seg(k.lernt,'s-mid')}${seg(k.schwach,'s-bad')}</div><div class="legend"><span><i class="s-ok"></i>${k.sicher} sicher</span><span><i class="s-mid"></i>${k.lernt} in Arbeit</span><span><i class="s-bad"></i>${k.schwach} schwach</span><span><i class="s-neu"></i>${k.neu} neu</span></div><div class="row" style="justify-content:flex-start"><button class="btn main" id="pweak">${ico('focus-3-line')}Schwächen im Quiz üben</button><button class="btn" id="pcards2">${ico('stack-line')}Schwächen als Karten</button></div></div></div>
  <div class="pgroup"><h3>Staatsaufgaben</h3>${AUFG.map(pRow).join('')}</div>
  <div class="pgroup"><h3>Strukturprinzipien</h3>${PRIN.map(pRow).join('')}</div>
  <div class="pgroup"><h3>Grundlagen</h3>${EXTRA.map(pRow).join('')}</div>
  ${hard.length?`<div class="pgroup"><h3>Hier machst du die meisten Fehler</h3><div class="review">${hard.map(x=>`<div>${esc(x.label)}<span>${esc(CAT[x.cat].name)} · ${rec(x.key).w}× falsch · ${status(x.key)==='schwach'?'noch schwach':'wird besser'}</span></div>`).join('')}</div></div>`:''}
- <div class="pgroup"><p class="best">So funktioniert es: Jeder Begriff hat drei Stufen. Jede richtige Antwort bringt ihn eine Stufe höher, nach drei richtigen Antworten ist er sicher. Eine falsche Antwort setzt ihn auf null zurück. Karteikarten zählen als Selbsteinschätzung: „Gewusst“ bringt ihre Begriffe mindestens auf Stufe 1, „Nochmal“ eine Stufe zurück. Der Fortschritt wird nur in diesem Browser gespeichert.</p><div class="row" style="justify-content:flex-start" id="preset"><button class="btn sm" id="pres">${ico('delete-bin-line')}Fortschritt zurücksetzen</button></div></div>`;
+ <div class="pgroup"><p class="best">So funktioniert es: Jeder Begriff hat drei Stufen. Jede richtige Antwort bringt ihn eine Stufe höher, nach drei richtigen Antworten ist er sicher. Eine falsche Antwort setzt ihn auf null zurück. Karteikarten zählen als Selbsteinschätzung: „Gewusst“ bringt ihre Begriffe mindestens auf Stufe 1, „Nochmal“ eine Stufe zurück. Der Fortschritt wird nur auf diesem Gerät in diesem Browser gespeichert, getrennt für jedes Profil.</p><div class="row" style="justify-content:flex-start" id="preset"><button class="btn sm" id="pres">${ico('delete-bin-line')}Fortschritt zurücksetzen</button></div></div>`;
+ bindProf();
  $('#pweak').onclick=()=>{Q.topic='weak';Q.len=10;qStart();location.hash='quiz'};
  $('#pcards2').onclick=()=>{F.deck='weak';fSeg();fStart();location.hash='karten'};
  $('#pstage').querySelectorAll('[data-cq]').forEach(b=>b.onclick=()=>{Q.topic='cat:'+b.dataset.cq;qStart();location.hash='quiz'});
- $('#pres').onclick=()=>{$('#preset').innerHTML='<span style="align-self:center;font-weight:600">Wirklich den ganzen Fortschritt löschen?</span><button class="btn sm no" id="pyes">'+ico('delete-bin-line')+'Ja, löschen</button><button class="btn sm" id="pno">Abbrechen</button>';$('#pyes').onclick=()=>{P={};store.set('prog',P);pRender()};$('#pno').onclick=pRender};
+ $('#pres').onclick=()=>{$('#preset').innerHTML='<span style="align-self:center;font-weight:600">Wirklich den ganzen Fortschritt von „'+esc(profName())+'“ löschen?</span><button class="btn sm no" id="pyes">'+ico('delete-bin-line')+'Ja, löschen</button><button class="btn sm" id="pno">Abbrechen</button>';$('#pyes').onclick=()=>{P={};store.set('prog',P);store.del('best');store.del('zbest');pRender()};$('#pno').onclick=pRender};
+}
+
+/* ---------- Profile & Sicherung ---------- */
+function whoChip(){const w=$('#who');w.hidden=PROFILES.length<2;$('#whoname').textContent=profName()}
+function saveProfiles(){raw.set('profiles',PROFILES);raw.set('active',ACTIVE)}
+function switchProfile(id){
+ ACTIVE=id;saveProfiles();loadP();
+ F.deck='all';fSeg();fStart();Q.list=[];Q.topic='all';Q.wrong=[];qSetup();zSetup();badges();whoChip();pRender();
+}
+function profPanel(){
+ return `<div class="panel prof"><div class="profhead"><h3>${ico('user-3-line')} Wer lernt gerade?</h3><p class="best">Jedes Profil hat seinen eigenen Fortschritt. Praktisch, wenn ihr euch ein Gerät teilt. Gespeichert wird nur auf diesem Gerät, in diesem Browser.</p></div>
+ <div class="chips" id="profs">${PROFILES.map(p=>`<button class="chip" data-pid="${esc(p.id)}" aria-pressed="${p.id===ACTIVE}">${ico('user-3-line')}<span>${esc(p.name)}</span></button>`).join('')}<button class="chip add" id="padd">${ico('user-add-line')}<span>Neues Profil</span></button></div>
+ <div class="row pacts" id="pacts"><button class="btn sm" id="pren">${ico('edit-line')}Umbenennen</button>${PROFILES.length>1?`<button class="btn sm" id="pdel">${ico('user-unfollow-line')}Profil löschen</button>`:''}</div>
+ <div id="pform"></div>
+ <details class="backup" id="backup"><summary>${ico('save-3-line')} Fortschritt sichern oder auf ein anderes Gerät übertragen</summary>
+  <p class="best">Kopiere diesen Code und bewahre ihn auf, zum Beispiel in deinen Notizen. Auf einem anderen Gerät fügst du ihn unten ein. So geht nichts verloren, falls der Browser seine Daten löscht.</p>
+  <label class="flabel" for="bout">Dein Sicherungscode (Profil „${esc(profName())}“)</label>
+  <textarea id="bout" readonly rows="3"></textarea>
+  <div class="row" style="justify-content:flex-start"><button class="btn sm" id="bcopy">${ico('file-copy-line')}Code kopieren</button><span class="bmsg" id="bcmsg" aria-live="polite"></span></div>
+  <label class="flabel" for="bin">Code einfügen, um Fortschritt zu laden</label>
+  <textarea id="bin" rows="3" placeholder="Sicherungscode hier einfügen"></textarea>
+  <div class="row" style="justify-content:flex-start" id="brow"><button class="btn sm" id="bload">${ico('upload-2-line')}Fortschritt laden</button><span class="bmsg" id="blmsg" aria-live="polite"></span></div>
+ </details></div>`;
+}
+function backupCode(){const data={v:1,prog:P,best:store.get('best',{}),zbest:store.get('zbest',{})};return btoa(unescape(encodeURIComponent(JSON.stringify(data))))}
+function readCode(txt){
+ try{
+  const d=JSON.parse(decodeURIComponent(escape(atob(String(txt).replace(/\s+/g,'')))));
+  if(!d||d.v!==1||typeof d.prog!=='object'||Array.isArray(d.prog))return null;
+  const prog={};
+  for(const [k,v] of Object.entries(d.prog)){if(!IT[k]||!v||typeof v!=='object')continue;const b=Number(v.b),n=Number(v.n),w=Number(v.w);if(![b,n,w].every(Number.isFinite))continue;prog[k]={b:Math.max(0,Math.min(3,Math.round(b))),n:Math.max(0,Math.round(n)),w:Math.max(0,Math.round(w)),t:Number(v.t)||Date.now()}}
+  const nums=o=>{const r={};if(o&&typeof o==='object')for(const [k,v] of Object.entries(o)){if(['all','a','p'].includes(k)&&Number.isFinite(Number(v)))r[k]=Number(v)}return r};
+  return{prog,best:nums(d.best),zbest:nums(d.zbest)};
+ }catch(e){return null}
+}
+function nameForm(title,val,onSave){
+ $('#pform').innerHTML=`<form class="pform" id="pf"><label class="flabel" for="pname">${esc(title)}</label><div class="prowf"><input id="pname" maxlength="20" autocomplete="off" value="${esc(val)}" placeholder="Name"><button class="btn sm main" type="submit">${ico('check-line')}Speichern</button><button class="btn sm" type="button" id="pcancel">Abbrechen</button></div><p class="bmsg" id="pfmsg" aria-live="polite"></p></form>`;
+ const inp=$('#pname');inp.focus();
+ $('#pcancel').onclick=()=>{$('#pform').innerHTML=''};
+ $('#pf').onsubmit=e=>{e.preventDefault();const n=inp.value.trim().replace(/\s+/g,' ');if(!n){$('#pfmsg').textContent='Bitte gib einen Namen ein.';return}if(PROFILES.some(p=>p.name.toLowerCase()===n.toLowerCase()&&!(title.startsWith('Profil umbenennen')&&p.id===ACTIVE))){$('#pfmsg').textContent='Diesen Namen gibt es schon.';return}onSave(n)};
+}
+function bindProf(){
+ $('#profs').querySelectorAll('[data-pid]').forEach(b=>b.onclick=()=>{if(b.dataset.pid!==ACTIVE)switchProfile(b.dataset.pid)});
+ $('#padd').onclick=()=>nameForm('Name für das neue Profil','',n=>{const id='p'+Date.now().toString(36)+Math.floor(Math.random()*1e4).toString(36);PROFILES.push({id,name:n});switchProfile(id)});
+ $('#pren').onclick=()=>nameForm('Profil umbenennen',profName(),n=>{PROFILES.find(p=>p.id===ACTIVE).name=n;saveProfiles();whoChip();pRender()});
+ if($('#pdel'))$('#pdel').onclick=()=>{$('#pform').innerHTML=`<div class="row pconfirm"><span>Profil „${esc(profName())}“ mit seinem ganzen Fortschritt löschen?</span><button class="btn sm no" id="pdyes">${ico('delete-bin-line')}Ja, löschen</button><button class="btn sm" id="pdno">Abbrechen</button></div>`;
+  $('#pdno').onclick=()=>{$('#pform').innerHTML=''};
+  $('#pdyes').onclick=()=>{['prog','best','zbest'].forEach(k=>store.del(k));PROFILES=PROFILES.filter(p=>p.id!==ACTIVE);switchProfile(PROFILES[0].id)}};
+ $('#backup').addEventListener('toggle',()=>{if($('#backup').open)$('#bout').value=backupCode()});
+ $('#bcopy').onclick=()=>{const t=$('#bout');t.value=backupCode();const fail=()=>{t.focus();t.select();$('#bcmsg').textContent='Code ist markiert, jetzt kopieren.'};try{navigator.clipboard.writeText(t.value).then(()=>{$('#bcmsg').textContent='Kopiert!'},fail)}catch(e){fail()}};
+ $('#bload').onclick=()=>{const d=readCode($('#bin').value);if(!d){$('#blmsg').textContent='Das ist kein gültiger Sicherungscode.';return}
+  $('#brow').innerHTML=`<span class="bmsg">Fortschritt von „${esc(profName())}“ wird ersetzt (${Object.keys(d.prog).length} Begriffe). Fortfahren?</span><button class="btn sm main" id="byes">${ico('check-line')}Ja, laden</button><button class="btn sm" id="bno">Abbrechen</button>`;
+  $('#bno').onclick=pRender;
+  $('#byes').onclick=()=>{P=d.prog;store.set('prog',P);store.set('best',d.best);store.set('zbest',d.zbest);qSetup();zSetup();badges();pRender()}};
 }
 
 /* ---------- Navigation & Tasten ---------- */
@@ -686,7 +782,7 @@ document.addEventListener('keydown',e=>{
 });
 window.addEventListener('hashchange',route);
 const topRO=new ResizeObserver(()=>{const t=$('.top');document.documentElement.style.scrollPaddingTop=(getComputedStyle(t).position==='sticky'?t.offsetHeight+12:16)+'px'});topRO.observe($('.top'));
-fStart();qSetup();zSetup();route();
+fStart();qSetup();zSetup();whoChip();route();
 }
 </script>
 </body>
