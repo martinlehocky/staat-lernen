@@ -428,7 +428,16 @@ $('#pillars').innerHTML=PRIN.map(p=>`<button class="pillar" style="--c:${p.c}" d
 $('#pcards').innerHTML=PRIN.map((p,i)=>`<article class="card${i===PRIN.length-1?' wide wide-p':''}" id="p-${p.id}" style="--c:${p.c}"><header>${ico(p.ic)}<h3>${esc(p.name)}</h3><small>Strukturprinzip</small>${badge(p.id)}</header><div class="body"><div><h4>… das heißt:</h4>${list(p.heisst)}</div><div><h4>Beispiele:</h4>${list(p.bsp)}</div></div></article>`).join('');
 $('#alead').textContent=`Ein moderner Staat hat ${AUFG.length} Aufgaben. Zu jeder Aufgabe stehen hier die Beispiele vom Arbeitsblatt.`;
 $('#acards').innerHTML=AUFG.map((a,i)=>`<article class="card${i===AUFG.length-1?' wide wide-a':''}" style="--c:${a.c}"><header>${ico(a.ic)}<h3>${esc(a.name)}</h3><small>Staatsaufgabe</small>${badge(a.id)}</header><div class="body"><div><h4>Beispiele:</h4>${list(a.items)}</div>${a.note?`<p class="note">${esc(a.note)}</p>`:''}</div></article>`).join('');
-$('#pillars').addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(!b)return;const el=$('#p-'+b.dataset.p);el.scrollIntoView({behavior:reduced()?'auto':'smooth',block:'start'});el.classList.remove('hi');void el.offsetWidth;el.classList.add('hi')});
+/* Centre the card in the part of the screen you can actually see (between a sticky header and the phone tab bar). A card taller than that space starts just below the top instead, so nothing is cut off. */
+function focusCard(el){
+ const top=$('.top'),nav=$('nav');
+ const vTop=getComputedStyle(top).position==='sticky'?top.getBoundingClientRect().bottom:0;
+ const vBot=getComputedStyle(nav).position==='fixed'?nav.getBoundingClientRect().top:window.innerHeight;
+ const avail=vBot-vTop,r=el.getBoundingClientRect();
+ const off=r.height<=avail-16?vTop+(avail-r.height)/2:vTop+12;
+ window.scrollTo({top:Math.max(0,window.scrollY+r.top-off),behavior:reduced()?'auto':'smooth'});
+}
+$('#pillars').addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(!b)return;const el=$('#p-'+b.dataset.p);focusCard(el);el.classList.remove('hi');void el.offsetWidth;el.classList.add('hi')});
 function badges(){document.querySelectorAll('[data-m]').forEach(el=>{const its=itemsOf(el.dataset.m);const seen=its.some(x=>rec(x.key).n>0);const m=catM(el.dataset.m);el.textContent=seen?`${m} % gelernt`:'noch nicht geübt';el.title='Lernstand dieser Kategorie'})}
 
 /* ---------- Karteikarten ---------- */
